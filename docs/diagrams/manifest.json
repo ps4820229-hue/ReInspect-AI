@@ -1,0 +1,86 @@
+{
+  "generator": "scripts/build-architecture-diagrams.py",
+  "dependency": "Python 3 + Pillow; DejaVu Sans system fonts",
+  "diagrams": [
+    {
+      "slug": "01-complete-ecosystem",
+      "title": "Complete ReInspect ecosystem",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "02-jetson-hardware",
+      "title": "Jetson hardware architecture",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "03-camera-local-ai",
+      "title": "Camera and local AI processing",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "04-on-demand-streaming",
+      "title": "On-demand video streaming",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "05-lidar-mapping",
+      "title": "LiDAR and mapping architecture",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 7
+    },
+    {
+      "slug": "06-resident-complaint",
+      "title": "Resident complaint lifecycle",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "07-worker-maintenance",
+      "title": "Worker maintenance lifecycle",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "08-material-delivery",
+      "title": "Material delivery workflow",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "09-role-permissions",
+      "title": "Role-based permissions",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "slug": "10-database-relationships",
+      "title": "Database relationships \u2014 key entities",
+      "width": 1600,
+      "height": 1100,
+      "nodes": 9,
+      "edges": 0
+    }
+  ]
+}
