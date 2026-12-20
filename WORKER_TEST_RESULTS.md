@@ -1,0 +1,9 @@
+# Worker test results
+
+The current full regression suite passes306 backend tests. Worker workflows have16 focused tests; the independent25-step ecosystem test verifies invitation, real contact-attestation gates, approval, report/assignment, worker evidence/progress, manager human review/reopen, corrective repair, separate closure, resident feedback and persistent history. Delivery tests exercise material requests, approval, loading authorization, recorded lifecycle, receipts, discrepancy/return handling and passive inspection constraints. All use isolated synthetic storage without physical communication.
+
+The final worker responsive audit contains392 cases: seven views(Home, Tasks, History, Alerts, Profile, Supplies, Task detail) ×14 desktop/phone/tablet sizes ×light/dark themes ×English/Tamil. Actual viewport, page width, heading, language/theme, small-text and important-label ellipsis measurements are retained in `verification/worker-responsive-cases.json`; there are no remaining measured overflow or checked text failures. English/Tamil390px captures and a final task tablet capture are in `screenshots/final-audit/`.
+
+Earlier browser testing accepted and started an assignment, submitted a linked supply request, and confirmed the manager approval appeared on the worker supplies timeline. The administrator extension was tested alongside that existing assignment. Assigned-loader authorization and receipt/discrepancy transitions have backend coverage; no live cargo journey or hardware action is claimed. The full25-step workflow is HTTP-tested with independent role clients; it is not represented as25 manually clicked browser steps.
+
+Native browser zoom and physical-device installation remain manual checks. Real accounts without contact proof stay pending until a manager records legitimate verification and approval. No proof, repair evidence, telemetry or physical delivery is fabricated to bypass these requirements.

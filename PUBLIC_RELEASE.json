@@ -1,0 +1,11 @@
+{
+  "profile": "public",
+  "version": "2.0.0",
+  "physical_operation_enabled": false,
+  "operator_configuration_exported": false,
+  "operational_omissions": [
+    "docs/jetson-connection deployment trust and receipt",
+    "source-bound SSH account activation utility and its four deployment-specific tests"
+  ],
+  "documentation_export": "Operator-specific historical Markdown uses example addresses; runnable sources and frozen contracts are unmodified."
+}

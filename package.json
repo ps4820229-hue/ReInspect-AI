@@ -1,0 +1,38 @@
+{
+  "name": "reinspect-ai",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "admin-app",
+    "manager-app",
+    "resident-app",
+    "worker-app"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace admin-app && npm run build --workspace manager-app && npm run build --workspace resident-app && npm run build --workspace worker-app",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.2.6",
+    "@fontsource/noto-sans-tamil": "5.2.7",
+    "@fontsource/plus-jakarta-sans": "5.2.6",
+    "@tanstack/react-query": "5.80.2",
+    "jsqr": "1.4.0",
+    "lucide-react": "0.511.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.1",
+    "recharts": "2.15.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.52.0",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.5.1",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.4",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  }
+}
