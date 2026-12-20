@@ -1,0 +1,1 @@
+export function projectLiveGrid(input:{received?:any,session?:any,robotId:string,propertyId:string,floorId:string,status?:any,stored?:any,now?:number,networkOffline?:boolean}):{map:any,live:boolean,label:string,capturedAt:string|null,receivedAt:string|null,overlayAllowed:boolean,reason:string};

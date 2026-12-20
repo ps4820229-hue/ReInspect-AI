@@ -1,0 +1,16 @@
+/** Freshness projection for the existing mapping receiver; no network or data mutation. */
+export function projectLiveGrid({received,session,robotId,propertyId,floorId,status,stored,now=Date.now(),networkOffline=false}){
+ const missing={map:null,live:false,label:networkOffline?'Connection lost':'Waiting for live data',capturedAt:null,receivedAt:null,overlayAllowed:false,reason:networkOffline?'Mapping connection lost.':'No qualified occupancy grid has arrived for this robot.'};
+ const validClock=(captured,receipt)=>{const zoned=v=>typeof v==='string'&&/T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(v);if(!Number.isFinite(now)||!zoned(captured)||!zoned(receipt))return false;const c=Date.parse(captured),r=Date.parse(receipt);return [c,r].every(Number.isFinite)&&c<=r+5000&&now-c>=-5000&&now-r>=-5000&&now-c<=15000&&now-r<=15000};
+ const geometry=d=>d&&Number.isInteger(d.width)&&d.width>0&&Number.isInteger(d.height)&&d.height>0&&d.width*d.height<=1000000&&typeof d.resolution==='number'&&Number.isFinite(d.resolution)&&d.resolution>0&&Array.isArray(d.origin)&&d.origin.length===3&&d.origin.every(Number.isFinite)&&Array.isArray(d.cells)&&d.cells.length===d.width*d.height&&d.cells.every(c=>c===-1||c===0||c===100);
+ if(session&&session.status==='prepared'&&session.robot_id===robotId&&session.property_id===propertyId&&session.floor_id===floorId&&received?.session_id===session.id&&received.robot_id===robotId&&received.source==='physical'&&received.available===true&&geometry(received.data)){
+  const live=!networkOffline&&received.freshness==='fresh'&&validClock(received.captured_at,received.received_at);
+  return {...missing,map:{...received.data,id:'received-'+session.id,name:session.name||'Live occupancy',property_id:propertyId,floor_id:floorId,is_received_preview:true},live,label:live?'Live occupancy data':networkOffline?'Connection lost':'Live data interrupted',capturedAt:received.captured_at,receivedAt:received.received_at,reason:live?'Authenticated received occupancy grid.':networkOffline?'Mapping connection lost.':'No fresh occupancy grid within 15 seconds.'};
+ }
+ const packet=status?.map;
+ if(stored&&stored.property_id===propertyId&&stored.floor_id===floorId&&status?.robot_id===robotId&&status.source==='physical'&&status.property_id===propertyId&&status.floor_id===floorId&&status.map_id===stored.map_id&&status.map_revision===stored.map_revision&&packet?.source==='physical'&&packet.kind==='map'&&packet.frame_id==='map'&&packet.property_id===propertyId&&packet.floor_id===floorId&&packet.map_id===stored.map_id&&packet.map_revision===stored.map_revision&&geometry(packet.data)&&packet.data.width===stored.width&&packet.data.height===stored.height&&packet.data.resolution===stored.resolution&&packet.data.origin.every((v,i)=>v===stored.origin?.[i])){
+  const live=!networkOffline&&packet.freshness==='fresh'&&packet.connected===true&&validClock(packet.captured_at,packet.received_at);
+  return {...missing,map:{...stored,...packet.data,is_received_preview:true},live,label:live?'Live occupancy data':networkOffline?'Connection lost':'Live data interrupted',capturedAt:packet.captured_at,receivedAt:packet.received_at,overlayAllowed:live,reason:live?'Authenticated current occupancy grid.':'No fresh occupancy grid within 15 seconds.'};
+ }
+ return {...missing,reason:received?.reason||status?.reason||missing.reason};
+}
