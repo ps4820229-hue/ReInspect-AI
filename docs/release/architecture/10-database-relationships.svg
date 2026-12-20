@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100"><title>Database relationships — key entities</title><desc>Selected actual foreign-key paths; property_id scopes the operational records.</desc><rect width="100%" height="100%" fill="#f5f6f8"/><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#7b8793" stroke-width="1.5"/></marker></defs>
+<text x="54" y="58.0" fill="#e84d00" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700">ReInspect AI</text>
+<text x="54" y="116.28" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700">Database relationships — key entities</text>
+<text x="54" y="157.4" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400">Selected actual foreign-key paths; property_id scopes the operational records.</text>
+<rect x="54" y="220" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M57 240 V366" stroke="#e84d00" stroke-width="4"/>
+<text x="76" y="255.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Property → Membership</text>
+<text x="76" y="293.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">memberships.property_id</text>
+<text x="76" y="320.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">memberships.user_id → User</text>
+<text x="76" y="362.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="564" y="220" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M567 240 V366" stroke="#e84d00" stroke-width="4"/>
+<text x="586" y="255.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Property → Building</text>
+<text x="586" y="293.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">buildings.property_id</text>
+<text x="586" y="320.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Floor.building_id → Building</text>
+<text x="586" y="362.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="1074" y="220" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M1077 240 V366" stroke="#e84d00" stroke-width="4"/>
+<text x="1096" y="255.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Floor → Checkpoint</text>
+<text x="1096" y="293.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">checkpoints.floor_id</text>
+<text x="1096" y="320.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Unit.floor_id → Floor</text>
+<text x="1096" y="362.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="54" y="470" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M57 490 V616" stroke="#e84d00" stroke-width="4"/>
+<text x="76" y="505.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">User → Complaint</text>
+<text x="76" y="543.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">complaints.resident_id</text>
+<text x="76" y="570.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">complaints.ticket_id → Ticket</text>
+<text x="76" y="612.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="564" y="470" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M567 490 V616" stroke="#e84d00" stroke-width="4"/>
+<text x="586" y="505.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Checkpoint → Ticket</text>
+<text x="586" y="543.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">tickets.checkpoint_id</text>
+<text x="586" y="570.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Assignment.ticket_id → Ticket</text>
+<text x="586" y="612.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="1074" y="470" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M1077 490 V616" stroke="#e84d00" stroke-width="4"/>
+<text x="1096" y="505.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Technician → Assignment</text>
+<text x="1096" y="543.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">assignments.technician_id</text>
+<text x="1096" y="570.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">assignments.assigned_by → User</text>
+<text x="1096" y="612.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="54" y="720" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M57 740 V866" stroke="#e84d00" stroke-width="4"/>
+<text x="76" y="755.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Evidence → Complaint</text>
+<text x="76" y="793.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">complaints.evidence_id</text>
+<text x="76" y="820.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">assignments.evidence_id → Evidence</text>
+<text x="76" y="862.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="564" y="720" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M567 740 V866" stroke="#e84d00" stroke-width="4"/>
+<text x="586" y="755.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Schedule → Occurrence</text>
+<text x="586" y="793.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">workflow_occurrences.schedule_id</text>
+<text x="586" y="820.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Occurrence → reviewed request</text>
+<text x="586" y="862.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<rect x="1074" y="720" width="460" height="166" rx="15" fill="#ffffff" stroke="#dce1e6" stroke-width="2"/>
+<path d="M1077 740 V866" stroke="#e84d00" stroke-width="4"/>
+<text x="1096" y="755.32" fill="#18212b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Delivery → DeliveryEvent</text>
+<text x="1096" y="793.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">delivery_events.delivery_id</text>
+<text x="1096" y="820.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Delivery.support_request_id</text>
+<text x="1096" y="862.04" fill="#b43d00" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700">IMPLEMENTED SOFTWARE</text>
+<text x="54" y="1016.56" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Solid / white: implemented software     Dashed / amber: physical integration or field validation pending</text>
+<text x="54" y="1050.64" fill="#596674" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Architecture scope • No fabricated measurements • No physical robot commands • 20 December 2026</text>
+</svg>
