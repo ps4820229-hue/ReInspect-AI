@@ -1,0 +1,22 @@
+# Reference minimal Match template. The reviewed full policy is emitted by
+# scripts/activate-jetson-tunnel.sh --print-config; do not install this minimal
+# reference in place of that source/key-restricted active configuration.
+# Create a dedicated unprivileged account only after its PUBLIC key is received.
+# Do not replace global sshd policy, use a human account or install a private key.
+Match User reinspect-tunnel
+    AuthenticationMethods publickey
+    PubkeyAuthentication yes
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    PermitTTY no
+    MaxSessions 0
+    AllowAgentForwarding no
+    X11Forwarding no
+    PermitTunnel no
+    GatewayPorts no
+    AllowTcpForwarding local
+    AllowStreamLocalForwarding no
+    PermitOpen 127.0.0.1:9443
+    PermitListen none
+
+Match all

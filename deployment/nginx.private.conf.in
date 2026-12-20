@@ -1,0 +1,46 @@
+# INACTIVE TEMPLATE. Do not copy into an enabled nginx configuration unchanged.
+# Replace every __PLACEHOLDER__; bind only the laptop's private VPN address.
+# No listener on 0.0.0.0/[::], HTTP redirect listener, DNS automation or tunnel.
+# Provision a trusted private/public certificate whose SAN matches the hostname.
+# nginx must have its normal mime.types and other base configuration loaded.
+
+map $http_upgrade $reinspect_connection_upgrade {
+    default upgrade;
+    '' close;
+}
+
+# Avoid query strings, credentials, bodies and SDP in access logs.
+log_format reinspect_private '$time_iso8601 $request_method $uri $status $request_time';
+
+server {
+    listen __PRIVATE_VPN_IP__:8443 ssl;
+    server_name __REINSPECT_PRIVATE_HOSTNAME__;
+    ssl_certificate __FULLCHAIN_CERTIFICATE_PATH__;
+    ssl_certificate_key __PRIVATE_KEY_PATH__;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_tickets off;
+
+    # A private network route is necessary but never replaces API authentication.
+    allow __AUTHORIZED_PRIVATE_NETWORK_CIDR__;
+    deny all;
+    server_tokens off;
+    client_max_body_size 10m;
+    access_log __PRIVATE_ACCESS_LOG_PATH__ reinspect_private;
+    error_log __PRIVATE_ERROR_LOG_PATH__ warn;
+
+    location / {
+        proxy_pass http://127.0.0.1:8790;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        # Replace rather than append untrusted client-supplied forwarding values.
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $reinspect_connection_upgrade;
+        proxy_read_timeout 75s;
+        proxy_send_timeout 30s;
+        proxy_buffering off;
+        proxy_request_buffering on;
+    }
+}
