@@ -1,0 +1,20 @@
+# Known limitations
+
+This release is an independently runnable local simulation application. The following limits are deliberate and should remain visible during review and integration.
+
+| Area | Current boundary |
+| --- | --- |
+| Deployment | Verified on Linux x86_64 with Python 3.10.12, Node.js 22.23.3 and npm 10.9.9. Startup binds loopback; internet-facing deployment, production TLS, reverse-proxy configuration and distributed operation are not supplied. Initial dependency installation requires configured package indexes/caches; this is not a bundled offline installer. Normal use after installation needs no cloud service. |
+| Physical hardware | The AMR is inactive. Live-connection/physical-dispatch flags refuse startup; offline adapters refuse connect/dispatch. No setting enables hardware. No ROS, motor, actuator, PLC or physical navigation test was performed. |
+| Camera/model integration | Codex 1 develops the camera service separately. Recorded evidence uploads and versioned event ingestion are implemented, but no trained model, live camera transport or service heartbeat is bundled. Cross-computer networking/TLS/credential deployment is future integration work. Physical-source events are rejected by this build. |
+| Detection/verification | Simulated illustrations and reported synthetic confidence are application fixtures, not model validation. Missing scores/measurements remain unknown. Suspected wall/water/moisture categories are experimental and require review. Quality gates reduce unsafe workflow transitions but do not certify computer-vision accuracy. |
+| Property maps | One fictional Ground Floor has geometry and an executable waypoint graph. Settings can add buildings/floors/units, but those records do not generate maps/routes or commission another robot floor. Zones/checkpoints originate from the supplied demo configuration. The renderer is SVG; the industrial 3D renderer/editor is not included. |
+| Fleet measurements | Only virtual or saved telemetry is supported. Missing/stale/map-mismatched pose is unavailable. Native battery/charging/capability values are not invented. Offline normalization is not certification of the complete native industrial runtime. |
+| Cleaning | Records measure simulated visited/missed checkpoints, not physical cleaning or measured floor-area coverage. Attachment support and real coverage require future authorized hardware work. |
+| Database/processes | SQLite and a single Uvicorn worker are the verified configuration. The simulator is a process-local background task; multiple workers would duplicate it. External database drivers, high availability and load/capacity are not validated. |
+| Settings/storage | Default priority and property-local scheduling are effective. Working hours are persisted planning metadata, not an automatic dispatch window. Retention values are saved policies without automatic purge. Managed backups and full disk-capacity monitoring are unavailable; private offline backup instructions are supplied. |
+| Notifications | Notifications are in-app records with WebSocket invalidations/polling. SMS, email, mobile push and external ticket-system delivery are not configured. WebSocket delivery is best effort; REST is authoritative after reconnect. |
+| Resident offline use | The PWA caches its shell and saves local text drafts/configuration. Authenticated records/submission need the running backend. Photographs must be reattached after leaving the report page. This is not an offline synchronization queue. |
+| Source licensing | User-directed ORBIT adaptations are attributed, but no project-wide ORBIT source license was identified. Font OFL notices are included. The release does not assert new rights over the original authors' material. |
+
+The 125 backend cases, 12 resident-draft and 14 live-route regressions, 30 independent-install checks and browser flagship workflow cover the scopes recorded in `FUNCTIONAL_TEST_RESULTS.md`. They are not universal compatibility, accessibility, penetration, physical-safety or model-quality certification. The final viewport/theme review is documented separately in `VISUAL_QA_REPORT.md`.

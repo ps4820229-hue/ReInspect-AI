@@ -1,0 +1,383 @@
+{
+  "contract": "ReInspect on-demand raw LiDAR viewing",
+  "schema_version": "2.1",
+  "deployment_status": "READY: deployed2026-12-20T05:00:39.886683+00:00; existing TLS validation passed; see handoff and deployment receipt",
+  "authentication": "Existing bearer/session authentication and TLS validation; no unauthenticated scan URL. Never put tokens in query strings.",
+  "viewer_lease_seconds": 30,
+  "viewer_renew_after_seconds": 10,
+  "viewer_absolute_maximum_seconds": 600,
+  "publisher_demand_maximum_seconds": 5,
+  "publisher_poll_interval_seconds": 1,
+  "target_preview_hz": 3,
+  "default_viewing_radius_m": 5,
+  "preset_radii_m": [
+    2,
+    5,
+    10,
+    16
+  ],
+  "automatic_rescaling": false,
+  "automatic_viewing": false,
+  "physical_execution_enabled": false,
+  "local_sensor_acquisition_must_continue": true,
+  "no_manager_grant_created_automatically": true,
+  "residents_and_workers_denied": true,
+  "actual_jetson_end_to_end_status": "WAITING FOR PUBLISHER",
+  "raw_transmission_off_verified": false,
+  "compatibility": {
+    "existing_ingestion_schema": "2.0 retained and normalized sensor payload remains2.0",
+    "new_ingestion_envelope": "2.1 with demand_id",
+    "intentional_authorization_change": "All raw ingestion and raw reads require authorized live demand/lease; callers must handle409. Existing telemetry, camera, AI, localization and authentication contracts unchanged.",
+    "legacy_publisher": "No-demand uploads rejected; legacy2.0mayuploadonlywhilevieweractive untilopt-in. This does not establish actual network silence.",
+    "database": "Existing management_records kinds; no new migration or deletion of existing rows."
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v2/robots/{robot_id}/sensors/lidar/health",
+      "authorization": "scoped administrator or manager",
+      "behavior": "Lightweight health and viewing eligibility only; no raw arrays."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/robots/{robot_id}/sensors/lidar/viewing-sessions",
+      "authorization": "scoped administrator; manager requires explicit unexpired LiDAR grant",
+      "behavior": "Explicitly create viewing lease; never call on dashboard mount."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lidar/viewing-sessions/{session_id}/renew",
+      "authorization": "same user AND same authentication session",
+      "behavior": "Renew foreground active viewing only; expired/closed sessions cannot reopen."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/lidar/viewing-sessions/{session_id}/scan",
+      "authorization": "same user AND same authentication session",
+      "behavior": "Raw sensor snapshot after lease start, freshness metadata and unchanged underlying v2 raw schema."
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/lidar/viewing-sessions/{session_id}",
+      "authorization": "same user AND same authentication session",
+      "behavior": "Close owned viewer; never stop another viewer or local sensing."
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/robots/{robot_id}/sensors/lidar/grants/{user_id}",
+      "authorization": "scoped administrator",
+      "behavior": "Explicit manager grant or revocation; bounded expiry, audited."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/integrations/lidar-viewing/register",
+      "authorization": "existing dedicated integration identity + lidar_scan device binding",
+      "behavior": "Opt into v2.1 demand contract, no new credential."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/integrations/lidar-demand?property_id={property_id}&robot_id={robot_id}&device_id={device_id}",
+      "authorization": "existing dedicated integration identity + lidar_scan device binding",
+      "behavior": "Poll small demand response at1Hz; no arrays."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/integrations/lidar-scans/on-demand",
+      "authorization": "same bound integration identity + unexpired matching demand_id",
+      "behavior": "Publish downsampled genuine raw scan only while demanded."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/integrations/lidar-scans",
+      "authorization": "existing bound integration identity",
+      "behavior": "Existing2.0URL/schema retained;409without authorized active demand. After2.1registration, use new endpoint."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/robots/{robot_id}/sensors/lidar",
+      "authorization": "eligible viewer + X-ReInspect-Lidar-Session",
+      "behavior": "Existing response schema retained; valid owned session header required. No bypass route."
+    }
+  ],
+  "models": {
+    "publisher_registration": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "2.1",
+          "default": "2.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "property_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Property Id",
+          "type": "string"
+        },
+        "robot_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Robot Id",
+          "type": "string"
+        },
+        "device_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Device Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "property_id",
+        "robot_id",
+        "device_id"
+      ],
+      "title": "PublisherIdentity",
+      "type": "object"
+    },
+    "manager_grant": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 12,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "enabled",
+        "expires_at",
+        "reason"
+      ],
+      "title": "GrantInput",
+      "type": "object"
+    },
+    "on_demand_raw_scan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "2.1",
+          "default": "2.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "property_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Property Id",
+          "type": "string"
+        },
+        "robot_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Robot Id",
+          "type": "string"
+        },
+        "device_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Device Id",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 100,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "boot_id": {
+          "maxLength": 100,
+          "minLength": 8,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Boot Id",
+          "type": "string"
+        },
+        "sequence": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "synchronized_utc",
+            "device_utc_unverified"
+          ],
+          "title": "Timestamp Basis",
+          "type": "string"
+        },
+        "clock_uncertainty_ms": {
+          "anyOf": [
+            {
+              "maximum": 60000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Uncertainty Ms"
+        },
+        "data_source": {
+          "const": "physical",
+          "default": "physical",
+          "title": "Data Source",
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "const": "laser",
+          "default": "laser",
+          "title": "Coordinate Frame",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_./:-]+$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "angle_min_rad": {
+          "maximum": 6.283185307179586,
+          "minimum": -6.283185307179586,
+          "title": "Angle Min Rad",
+          "type": "number"
+        },
+        "angle_increment_rad": {
+          "exclusiveMinimum": 0,
+          "maximum": 6.283185307179586,
+          "title": "Angle Increment Rad",
+          "type": "number"
+        },
+        "range_min_m": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Range Min M",
+          "type": "number"
+        },
+        "range_max_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Range Max M",
+          "type": "number"
+        },
+        "ranges_m": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "title": "Ranges M",
+          "type": "array"
+        },
+        "scan_rate_hz": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scan Rate Hz"
+        },
+        "scan_duration_ms": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scan Duration Ms"
+        },
+        "demand_id": {
+          "maxLength": 100,
+          "minLength": 8,
+          "title": "Demand Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "property_id",
+        "robot_id",
+        "device_id",
+        "event_id",
+        "boot_id",
+        "sequence",
+        "captured_at",
+        "timestamp_basis",
+        "frame_id",
+        "angle_min_rad",
+        "angle_increment_rad",
+        "range_min_m",
+        "range_max_m",
+        "ranges_m",
+        "demand_id"
+      ],
+      "title": "OnDemandRawLidarScan",
+      "type": "object"
+    }
+  },
+  "demand_response_example": {
+    "schema_version": "2.1",
+    "property_id": "property-workspace",
+    "robot_id": "JETSON-AMR-01",
+    "device_id": "jetson-orin-nano-amr-01",
+    "demanded": false,
+    "demand_id": null,
+    "viewer_count": 0,
+    "expires_at": "2026-12-20T00:00:00+00:00",
+    "max_transmission_seconds": 0,
+    "poll_interval_seconds": 1,
+    "target_preview_hz": 3,
+    "local_sensor_acquisition_must_continue": true,
+    "physical_execution_enabled": false
+  },
+  "publisher_requirements": [
+    "No raw POST when demanded=false, lease expired, authentication rejected, connection interrupted or matching demand lost.",
+    "Set monotonic safety deadline from request START plus min(5,max_transmission_seconds), never from delayed response receipt. Also reject already-expired server timestamps.",
+    "Refresh small demand at1Hz; watchdog stops raw POST independently of network retries.",
+    "Stop raw scan publishing after last viewer; keep local LiDAR acquisition and lightweight device telemetry independent.",
+    "Do not stop/restart hardware services, issue motor/navigation commands, modify Arduino firmware or change AI models.",
+    "Use existing latest real scan only. Preserve actual timestamps, uncertainty, angular coordinates, units, frame, sequence and null invalid values.",
+    "Observe existing ingress size/rate limits and target3Hzpreview. Do not relabel hardware scan rate as network reception.",
+    "409meansstop/refreshdemand;401/403meansfailclosed. Do not fall back to ungated legacy endpoints.",
+    "Multiple viewers share one publishing demand; never acquire the physical LiDAR independently per browser."
+  ],
+  "acceptance_boundary": "Application tests establish lease/request enforcement only. Zero outgoing Jetson raw payloads and hardware publisher behavior require independent Codex1 verification."
+}

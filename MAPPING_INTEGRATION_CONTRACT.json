@@ -1,0 +1,599 @@
+{
+  "contract": "ReInspect mapping and navigation integration",
+  "schema_version": "2.0",
+  "physical_execution_enabled": false,
+  "preserves_existing_api": true,
+  "transport": "Existing authenticated application HTTPS integration; no ROS topics assumed",
+  "handoff_status": "Jetson handoff download attempted with pinned host identity; existing authentication was denied. No Jetson services changed.",
+  "inbound_mapping": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "ReInspect inbound mapping integration v2",
+    "description": "Read-only integration schema. Existing bound physical device authority is required. Grid cells use top-left row-major order; ROS OccupancyGrid rows must be converted without changing world coordinates. No ROS topic names or motion actions are implied.",
+    "schemas": {
+      "existing_map_telemetry": {
+        "$defs": {
+          "FrameAlignmentProof": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Evidence Id",
+                "type": "string"
+              },
+              "transform_captured_at": {
+                "format": "date-time",
+                "title": "Transform Captured At",
+                "type": "string"
+              },
+              "map_frame": {
+                "const": "map",
+                "default": "map",
+                "title": "Map Frame",
+                "type": "string"
+              },
+              "odom_frame": {
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Odom Frame",
+                "type": "string"
+              },
+              "base_frame": {
+                "const": "base_link",
+                "default": "base_link",
+                "title": "Base Frame",
+                "type": "string"
+              },
+              "sensor_frame": {
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Sensor Frame",
+                "type": "string"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "transform_captured_at",
+              "odom_frame",
+              "sensor_frame"
+            ],
+            "title": "FrameAlignmentProof",
+            "type": "object"
+          },
+          "MapGrid": {
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "maximum": 8192,
+                "minimum": 1,
+                "title": "Width",
+                "type": "integer"
+              },
+              "height": {
+                "maximum": 8192,
+                "minimum": 1,
+                "title": "Height",
+                "type": "integer"
+              },
+              "resolution": {
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "title": "Resolution",
+                "type": "number"
+              },
+              "origin": {
+                "maxItems": 3,
+                "minItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Origin",
+                "type": "array"
+              },
+              "negate": {
+                "enum": [
+                  0,
+                  1
+                ],
+                "title": "Negate",
+                "type": "integer"
+              },
+              "occupied_thresh": {
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Occupied Thresh",
+                "type": "number"
+              },
+              "free_thresh": {
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Free Thresh",
+                "type": "number"
+              },
+              "cells": {
+                "items": {
+                  "enum": [
+                    -1,
+                    0,
+                    100
+                  ],
+                  "type": "integer"
+                },
+                "maxItems": 1000000,
+                "title": "Cells",
+                "type": "array"
+              }
+            },
+            "required": [
+              "width",
+              "height",
+              "resolution",
+              "origin",
+              "negate",
+              "occupied_thresh",
+              "free_thresh",
+              "cells"
+            ],
+            "title": "MapGrid",
+            "type": "object"
+          },
+          "MappingFootprint": {
+            "additionalProperties": false,
+            "properties": {
+              "robot_id": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "Robot Id",
+                "type": "string"
+              },
+              "frame_id": {
+                "const": "base_link",
+                "default": "base_link",
+                "title": "Frame Id",
+                "type": "string"
+              },
+              "verified": {
+                "const": true,
+                "title": "Verified",
+                "type": "boolean"
+              },
+              "vertices": {
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "maxItems": 64,
+                "minItems": 3,
+                "title": "Vertices",
+                "type": "array"
+              }
+            },
+            "required": [
+              "robot_id",
+              "verified",
+              "vertices"
+            ],
+            "title": "MappingFootprint",
+            "type": "object"
+          },
+          "MappingMapPacket": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "map",
+                "title": "Kind",
+                "type": "string"
+              },
+              "grid_order": {
+                "const": "top_left_row_major",
+                "default": "top_left_row_major",
+                "title": "Grid Order",
+                "type": "string"
+              },
+              "data": {
+                "$ref": "#/$defs/MapGrid"
+              }
+            },
+            "required": [
+              "kind",
+              "data"
+            ],
+            "title": "MappingMapPacket",
+            "type": "object"
+          },
+          "MappingPosePacket": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "pose",
+                "title": "Kind",
+                "type": "string"
+              },
+              "data": {
+                "$ref": "#/$defs/PoseData"
+              }
+            },
+            "required": [
+              "kind",
+              "data"
+            ],
+            "title": "MappingPosePacket",
+            "type": "object"
+          },
+          "PoseData": {
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "title": "X",
+                "type": "number"
+              },
+              "y": {
+                "title": "Y",
+                "type": "number"
+              },
+              "yaw": {
+                "maximum": 3.141592653589793,
+                "minimum": -3.141592653589793,
+                "title": "Yaw",
+                "type": "number"
+              },
+              "localization": {
+                "enum": [
+                  "localized",
+                  "unlocalized",
+                  "lost",
+                  "unknown"
+                ],
+                "title": "Localization",
+                "type": "string"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "yaw",
+              "localization"
+            ],
+            "title": "PoseData",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0",
+            "default": "2.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "event_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Event Id",
+            "type": "string"
+          },
+          "property_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Property Id",
+            "type": "string"
+          },
+          "floor_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Floor Id",
+            "type": "string"
+          },
+          "robot_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Robot Id",
+            "type": "string"
+          },
+          "device_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Device Id",
+            "type": "string"
+          },
+          "map_version_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Map Version Id",
+            "type": "string"
+          },
+          "frame_id": {
+            "const": "map",
+            "default": "map",
+            "title": "Frame Id",
+            "type": "string"
+          },
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "measurement": {
+            "discriminator": {
+              "mapping": {
+                "map": "#/$defs/MappingMapPacket",
+                "pose": "#/$defs/MappingPosePacket"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/MappingMapPacket"
+              },
+              {
+                "$ref": "#/$defs/MappingPosePacket"
+              }
+            ],
+            "title": "Measurement"
+          },
+          "frame_alignment_proof": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FrameAlignmentProof"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "footprint": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/MappingFootprint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "event_id",
+          "property_id",
+          "floor_id",
+          "robot_id",
+          "device_id",
+          "map_version_id",
+          "captured_at",
+          "measurement"
+        ],
+        "title": "MappingTelemetry",
+        "type": "object"
+      },
+      "prepared_session_grid": {
+        "$defs": {
+          "MapGrid": {
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "maximum": 8192,
+                "minimum": 1,
+                "title": "Width",
+                "type": "integer"
+              },
+              "height": {
+                "maximum": 8192,
+                "minimum": 1,
+                "title": "Height",
+                "type": "integer"
+              },
+              "resolution": {
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "title": "Resolution",
+                "type": "number"
+              },
+              "origin": {
+                "maxItems": 3,
+                "minItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Origin",
+                "type": "array"
+              },
+              "negate": {
+                "enum": [
+                  0,
+                  1
+                ],
+                "title": "Negate",
+                "type": "integer"
+              },
+              "occupied_thresh": {
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Occupied Thresh",
+                "type": "number"
+              },
+              "free_thresh": {
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Free Thresh",
+                "type": "number"
+              },
+              "cells": {
+                "items": {
+                  "enum": [
+                    -1,
+                    0,
+                    100
+                  ],
+                  "type": "integer"
+                },
+                "maxItems": 1000000,
+                "title": "Cells",
+                "type": "array"
+              }
+            },
+            "required": [
+              "width",
+              "height",
+              "resolution",
+              "origin",
+              "negate",
+              "occupied_thresh",
+              "free_thresh",
+              "cells"
+            ],
+            "title": "MapGrid",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0",
+            "default": "2.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "event_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Event Id",
+            "type": "string"
+          },
+          "property_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Property Id",
+            "type": "string"
+          },
+          "robot_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Robot Id",
+            "type": "string"
+          },
+          "device_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Device Id",
+            "type": "string"
+          },
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "frame_id": {
+            "const": "map",
+            "default": "map",
+            "title": "Frame Id",
+            "type": "string"
+          },
+          "grid_order": {
+            "const": "top_left_row_major",
+            "default": "top_left_row_major",
+            "title": "Grid Order",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/$defs/MapGrid"
+          }
+        },
+        "required": [
+          "event_id",
+          "property_id",
+          "robot_id",
+          "device_id",
+          "captured_at",
+          "data"
+        ],
+        "title": "SessionGrid",
+        "type": "object"
+      }
+    },
+    "routes": {
+      "existing_map_telemetry": "POST /api/v2/integrations/mapping/telemetry",
+      "prepared_session_grid": "POST /api/v2/integrations/mapping/sessions/{session_id}/grid"
+    },
+    "required_binding_capability": "mapping_telemetry",
+    "physical_command_transmission_enabled": false
+  },
+  "navigation": {
+    "prefix": "/api/v2/navigation",
+    "maps": "GET /maps?property_id={id}; current published immutable versions and typed named points only",
+    "plans": "GET/POST /plans; proposal never sets actual pose or creates a route",
+    "plan_actions": "POST /plans/{id}/control; pause/resume/cancel planning, request_mission for review; start returns 409",
+    "patrols": "GET/POST /patrols; existing bounded timezone-aware recurrence engine, ordered points, dwell and optional parking",
+    "patrol_actions": "POST /patrols/{id}/control; pause/resume/skip_next/cancel_future",
+    "mission_request": "PENDING_APPROVAL, physical source, route empty; pending/queued/running/paused equipment requests conflict",
+    "initial_pose": "Administrator-only saved proposal, never published or treated as localization",
+    "route_preview": "Unavailable with empty points until a verified planner integration is supplied"
+  },
+  "required_jetson_evidence": [
+    "Verified existing ROS distribution, node identities, message/action/service interfaces and frame names",
+    "Actual mapping lifecycle capabilities and pause support, occupancy provenance and save completion acknowledgment",
+    "Capture timestamps and map/base/odometry/sensor transform provenance, localization state and measured robot footprint",
+    "Planner/navigation action acknowledgments, cancel/stop/watchdog commissioning evidence and real mission events",
+    "Qualified per-capture pose association for AI; otherwise location remains unverified"
+  ],
+  "grid_convention": {
+    "cells": "top-left row-major, integer -1 unknown / 0 free / 100 occupied",
+    "ros_conversion": "ROS bottom-up rows must be reversed exactly once; preserve metric resolution, world origin and origin yaw",
+    "raw_scan": "Raw LiDAR does not produce an occupancy map or establish localization"
+  },
+  "access": {
+    "admin": [
+      "mapping",
+      "annotations",
+      "initial-pose proposal",
+      "navigation planning",
+      "explicit isolated control grants"
+    ],
+    "manager": [
+      "assigned-property published maps",
+      "navigation review requests",
+      "patrol schedules",
+      "existing delivery management"
+    ],
+    "worker": [
+      "assigned handoff tasks only"
+    ],
+    "resident": [
+      "complaints only; no controls or raw sensors"
+    ],
+    "publisher": "Dedicated integration identity plus explicit unexpired mapping_telemetry robot/property/device binding; no new operational binding granted"
+  },
+  "unavailable_actions": [
+    "Physical manual velocity publication",
+    "Start/stop/pause/resume SLAM on Jetson",
+    "Apply initial pose or load map into robot",
+    "Execute navigation or enforce configured zones"
+  ],
+  "privacy": "Existing camera/AI policies and grants preserved. No microphone, continuous video or implicit access renewal."
+}
