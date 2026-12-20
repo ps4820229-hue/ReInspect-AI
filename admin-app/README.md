@@ -1,0 +1,13 @@
+# Administrator application
+
+This is the administrator role application in the existing ReInspect repository. It uses the shared authentication transport, local font assets, query client, map projection utilities and robot illustration. It requires the ReInspect backend and an explicitly provisioned administrator account; a manager account cannot access administrator APIs.
+
+The backend serves the production build at `/admin/` with direct routes `/admin/overview`, `/admin/queue`, `/admin/workflows`, `/admin/maps`, `/admin/robots`, `/admin/reports`, `/admin/users` and `/admin/settings`. Run the repository setup and start scripts described in the root installation guide. `npm run build --workspace admin-app` builds this frontend. For frontend development, `npm run dev --workspace admin-app` proxies `/api` to loopback port 8790.
+
+Maps support property-scoped building and floor creation, PGM/YAML import, known-free-cell station placement, coordinate and orientation editing, draft save/reload, publication and cloning. The displayed 2D grid is an imported document. It is never presented as live SLAM. Annotations remain separate from occupancy pixels. The existing map projection uses metres, origin yaw and image Y inversion; point placement targets the selected cell centre. Both browser checks and backend validation reject walls, unknown cells and out-of-bounds cells. Publication creates application records; previous published revisions remain immutable.
+
+Workflows reference exact published map and checkpoint identifiers. Draft validation makes no navigation request. Mapping execution, initial-pose writes, pause and dispatch controls share the repository's disabled physical-operation predicate; the backend independently enforces the restriction.
+
+The five settings groups save independently and retain unsaved input while switching sections. These are configuration/policy records; connection metadata never opens a device, session-policy records do not change existing session duration, and retention policy changes never delete records. Access management is an actual scoped read-only directory, with local operator provisioning required for administrators. Existing resident and worker approval workflows remain in the manager app. Reports use scoped stored counts and the backend's scoped audit export.
+
+The interface uses local Plus Jakarta Sans and supports light/dark themes, responsive layouts and keyboard arrow/Home/End navigation for tabs. Native browser zoom and actual device inspection must be recorded separately from CSS viewport checks. No hardware, industrial source, uploaded customer map or private database is included in this application directory.
