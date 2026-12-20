@@ -1,5 +1,11 @@
 # Installation
 
+For a browser-uploaded checkout, restore executable script permissions before following the commands below:
+
+```bash
+chmod +x scripts/*.sh desktop/*.sh desktop/reinspect
+```
+
 Use Linux, Python 3.10+ with pip/venv, Node.js 22 LTS with npm, and a current browser. The Python and npm lockfiles are included. Initial dependency installation needs registry access; routine operation needs no original ORBIT directory, ROS installation, GPU or robot driver.
 
 ## Fresh installation

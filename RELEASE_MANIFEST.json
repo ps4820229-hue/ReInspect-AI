@@ -528,8 +528,8 @@
     },
     {
       "path": "INSTALLATION.md",
-      "bytes": 4629,
-      "sha256": "eac725196f796a784071c17c7995babb162c04f5d0717c78db7cea2d356ede4c"
+      "bytes": 4804,
+      "sha256": "a7248a41b777dec95a318d65683f224a9e880b51b64ac28ab44a84e4f23a99a5"
     },
     {
       "path": "JETSON_CAMERA_STREAM_CONTRACT.md",
@@ -683,8 +683,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12600,
-      "sha256": "78b837f61fd7adf22aa1479fdb332fc4983928a2fc1eaaf4b9aa2f6011072de0"
+      "bytes": 12653,
+      "sha256": "2c0a657ea9b792616a0b8a76c1078c271733d2cf9ac8a9245ac8900bd6035ce2"
     },
     {
       "path": "RECOVERED_MAP_IMPORT_RESULTS.md",

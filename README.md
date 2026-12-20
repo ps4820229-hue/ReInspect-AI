@@ -155,6 +155,7 @@ ReInspect-AI/
 See [installation](INSTALLATION.md) for prerequisites and initialization details. From the project root on Linux with Python 3.10+, Node.js 22 and npm:
 
 ```bash
+chmod +x scripts/*.sh desktop/*.sh desktop/reinspect
 bash scripts/setup.sh
 .venv/bin/python scripts/init-workspace.py
 ./scripts/start-local.sh
