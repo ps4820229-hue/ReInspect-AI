@@ -1,0 +1,1 @@
+import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';export default defineConfig({base:'/resident/',plugins:[react()],server:{proxy:{'/api':{target:'http://127.0.0.1:8787',ws:true}}},build:{sourcemap:false,emptyOutDir:true,...(process.env.REINSPECT_BUILD_ROOT?{outDir:process.env.REINSPECT_BUILD_ROOT+'/resident-app/dist'}:{})}});
