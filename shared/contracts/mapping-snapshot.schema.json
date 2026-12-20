@@ -1,0 +1,993 @@
+{
+  "$defs": {
+    "FrameAlignmentProof": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "transform_captured_at": {
+          "format": "date-time",
+          "title": "Transform Captured At",
+          "type": "string"
+        },
+        "map_frame": {
+          "const": "map",
+          "default": "map",
+          "title": "Map Frame",
+          "type": "string"
+        },
+        "odom_frame": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Odom Frame",
+          "type": "string"
+        },
+        "base_frame": {
+          "const": "base_link",
+          "default": "base_link",
+          "title": "Base Frame",
+          "type": "string"
+        },
+        "sensor_frame": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Sensor Frame",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "transform_captured_at",
+        "odom_frame",
+        "sensor_frame"
+      ],
+      "title": "FrameAlignmentProof",
+      "type": "object"
+    },
+    "MapGrid": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "maximum": 8192,
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 8192,
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "resolution": {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Resolution",
+          "type": "number"
+        },
+        "origin": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin",
+          "type": "array"
+        },
+        "negate": {
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Negate",
+          "type": "integer"
+        },
+        "occupied_thresh": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Occupied Thresh",
+          "type": "number"
+        },
+        "free_thresh": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Free Thresh",
+          "type": "number"
+        },
+        "cells": {
+          "items": {
+            "enum": [
+              -1,
+              0,
+              100
+            ],
+            "type": "integer"
+          },
+          "maxItems": 1000000,
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "resolution",
+        "origin",
+        "negate",
+        "occupied_thresh",
+        "free_thresh",
+        "cells"
+      ],
+      "title": "MapGrid",
+      "type": "object"
+    },
+    "MappingFootprint": {
+      "additionalProperties": false,
+      "properties": {
+        "robot_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Robot Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "const": "base_link",
+          "default": "base_link",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "verified": {
+          "const": true,
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "vertices": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 64,
+          "minItems": 3,
+          "title": "Vertices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "robot_id",
+        "verified",
+        "vertices"
+      ],
+      "title": "MappingFootprint",
+      "type": "object"
+    },
+    "PoseData": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "maximum": 3.141592653589793,
+          "minimum": -3.141592653589793,
+          "title": "Yaw",
+          "type": "number"
+        },
+        "localization": {
+          "enum": [
+            "localized",
+            "unlocalized",
+            "lost",
+            "unknown"
+          ],
+          "title": "Localization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "yaw",
+        "localization"
+      ],
+      "title": "PoseData",
+      "type": "object"
+    },
+    "ReadOnlyMap": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "property_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Property Id",
+          "type": "string"
+        },
+        "floor_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Floor Id",
+          "type": "string"
+        },
+        "map_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Map Id",
+          "type": "string"
+        },
+        "map_revision": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Map Revision",
+          "type": "string"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "unknown",
+          "enum": [
+            "physical",
+            "recorded",
+            "unknown"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured At"
+        },
+        "received_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Received At"
+        },
+        "freshness": {
+          "default": "unknown",
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "age_seconds": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age Seconds"
+        },
+        "connected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Connected"
+        },
+        "physical_dispatch_enabled": {
+          "const": false,
+          "default": false,
+          "title": "Physical Dispatch Enabled",
+          "type": "boolean"
+        },
+        "allow_live_connection": {
+          "const": false,
+          "default": false,
+          "title": "Allow Live Connection",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "map",
+          "default": "map",
+          "title": "Kind",
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MapGrid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "property_id",
+        "floor_id",
+        "map_id",
+        "map_revision"
+      ],
+      "title": "ReadOnlyMap",
+      "type": "object"
+    },
+    "ReadOnlyPose": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "property_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Property Id",
+          "type": "string"
+        },
+        "floor_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Floor Id",
+          "type": "string"
+        },
+        "map_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Map Id",
+          "type": "string"
+        },
+        "map_revision": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Map Revision",
+          "type": "string"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "unknown",
+          "enum": [
+            "physical",
+            "recorded",
+            "unknown"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured At"
+        },
+        "received_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Received At"
+        },
+        "freshness": {
+          "default": "unknown",
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "age_seconds": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age Seconds"
+        },
+        "connected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Connected"
+        },
+        "physical_dispatch_enabled": {
+          "const": false,
+          "default": false,
+          "title": "Physical Dispatch Enabled",
+          "type": "boolean"
+        },
+        "allow_live_connection": {
+          "const": false,
+          "default": false,
+          "title": "Allow Live Connection",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "pose",
+          "default": "pose",
+          "title": "Kind",
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PoseData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "property_id",
+        "floor_id",
+        "map_id",
+        "map_revision"
+      ],
+      "title": "ReadOnlyPose",
+      "type": "object"
+    },
+    "ReadOnlyScan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "property_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Property Id",
+          "type": "string"
+        },
+        "floor_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Floor Id",
+          "type": "string"
+        },
+        "map_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Map Id",
+          "type": "string"
+        },
+        "map_revision": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Map Revision",
+          "type": "string"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "unknown",
+          "enum": [
+            "physical",
+            "recorded",
+            "unknown"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured At"
+        },
+        "received_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Received At"
+        },
+        "freshness": {
+          "default": "unknown",
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "age_seconds": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age Seconds"
+        },
+        "connected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Connected"
+        },
+        "physical_dispatch_enabled": {
+          "const": false,
+          "default": false,
+          "title": "Physical Dispatch Enabled",
+          "type": "boolean"
+        },
+        "allow_live_connection": {
+          "const": false,
+          "default": false,
+          "title": "Allow Live Connection",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "scan",
+          "default": "scan",
+          "title": "Kind",
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScanData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "property_id",
+        "floor_id",
+        "map_id",
+        "map_revision"
+      ],
+      "title": "ReadOnlyScan",
+      "type": "object"
+    },
+    "ScanData": {
+      "additionalProperties": false,
+      "properties": {
+        "sensor_origin": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Sensor Origin",
+          "type": "array"
+        },
+        "angle_min": {
+          "title": "Angle Min",
+          "type": "number"
+        },
+        "angle_max": {
+          "title": "Angle Max",
+          "type": "number"
+        },
+        "angle_increment": {
+          "exclusiveMinimum": 0,
+          "title": "Angle Increment",
+          "type": "number"
+        },
+        "range_min": {
+          "minimum": 0,
+          "title": "Range Min",
+          "type": "number"
+        },
+        "range_max": {
+          "exclusiveMinimum": 0,
+          "title": "Range Max",
+          "type": "number"
+        },
+        "ranges": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 20000,
+          "minItems": 1,
+          "title": "Ranges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sensor_origin",
+        "angle_min",
+        "angle_max",
+        "angle_increment",
+        "range_min",
+        "range_max",
+        "ranges"
+      ],
+      "title": "ScanData",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "default": "not_configured",
+      "enum": [
+        "not_configured",
+        "physical",
+        "recorded"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "connection": {
+      "default": "disconnected",
+      "enum": [
+        "disconnected",
+        "connected"
+      ],
+      "title": "Connection",
+      "type": "string"
+    },
+    "property_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Property Id"
+    },
+    "floor_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Floor Id"
+    },
+    "map_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Map Id"
+    },
+    "map_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Map Revision"
+    },
+    "robot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Robot Id"
+    },
+    "map": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReadOnlyMap"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReadOnlyScan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "pose": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReadOnlyPose"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "footprint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MappingFootprint"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "frame_alignment": {
+      "default": "unknown",
+      "enum": [
+        "unknown",
+        "verified",
+        "invalid"
+      ],
+      "title": "Frame Alignment",
+      "type": "string"
+    },
+    "frame_alignment_proof": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FrameAlignmentProof"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scan_frequency_hz": {
+      "anyOf": [
+        {
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scan Frequency Hz"
+    },
+    "odometry_health": {
+      "default": "unknown",
+      "enum": [
+        "unknown",
+        "healthy",
+        "degraded",
+        "unavailable"
+      ],
+      "title": "Odometry Health",
+      "type": "string"
+    },
+    "localization": {
+      "default": "unknown",
+      "enum": [
+        "localized",
+        "unlocalized",
+        "lost",
+        "unknown"
+      ],
+      "title": "Localization",
+      "type": "string"
+    },
+    "freshness": {
+      "additionalProperties": {
+        "enum": [
+          "fresh",
+          "stale",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "title": "Freshness",
+      "type": "object"
+    },
+    "capabilities": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "required_ros_interfaces": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Required Ros Interfaces",
+      "type": "object"
+    },
+    "ros_topic_names_verified": {
+      "default": false,
+      "title": "Ros Topic Names Verified",
+      "type": "boolean"
+    },
+    "physical_dispatch_enabled": {
+      "const": false,
+      "default": false,
+      "title": "Physical Dispatch Enabled",
+      "type": "boolean"
+    },
+    "physical_execution_enabled": {
+      "const": false,
+      "default": false,
+      "title": "Physical Execution Enabled",
+      "type": "boolean"
+    },
+    "allow_live_connection": {
+      "const": false,
+      "default": false,
+      "title": "Allow Live Connection",
+      "type": "boolean"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "freshness",
+    "capabilities",
+    "required_ros_interfaces",
+    "reason"
+  ],
+  "title": "MappingSnapshot",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/mapping-snapshot.schema.json"
+}

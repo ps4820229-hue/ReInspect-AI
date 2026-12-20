@@ -1,0 +1,17 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "captured_at"
+  ],
+  "title": "CameraEvidenceRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/live-camera-evidence-request.schema.json"
+}

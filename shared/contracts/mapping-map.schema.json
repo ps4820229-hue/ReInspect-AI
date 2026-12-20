@@ -1,0 +1,238 @@
+{
+  "$defs": {
+    "MapGrid": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "maximum": 8192,
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 8192,
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "resolution": {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Resolution",
+          "type": "number"
+        },
+        "origin": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin",
+          "type": "array"
+        },
+        "negate": {
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Negate",
+          "type": "integer"
+        },
+        "occupied_thresh": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Occupied Thresh",
+          "type": "number"
+        },
+        "free_thresh": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Free Thresh",
+          "type": "number"
+        },
+        "cells": {
+          "items": {
+            "enum": [
+              -1,
+              0,
+              100
+            ],
+            "type": "integer"
+          },
+          "maxItems": 1000000,
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "resolution",
+        "origin",
+        "negate",
+        "occupied_thresh",
+        "free_thresh",
+        "cells"
+      ],
+      "title": "MapGrid",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "property_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Property Id",
+      "type": "string"
+    },
+    "floor_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Floor Id",
+      "type": "string"
+    },
+    "map_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Map Id",
+      "type": "string"
+    },
+    "map_revision": {
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Map Revision",
+      "type": "string"
+    },
+    "frame_id": {
+      "const": "map",
+      "default": "map",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "source": {
+      "default": "unknown",
+      "enum": [
+        "physical",
+        "recorded",
+        "unknown"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "captured_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Captured At"
+    },
+    "received_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Received At"
+    },
+    "freshness": {
+      "default": "unknown",
+      "enum": [
+        "fresh",
+        "stale",
+        "unknown"
+      ],
+      "title": "Freshness",
+      "type": "string"
+    },
+    "age_seconds": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Age Seconds"
+    },
+    "connected": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Connected"
+    },
+    "physical_dispatch_enabled": {
+      "const": false,
+      "default": false,
+      "title": "Physical Dispatch Enabled",
+      "type": "boolean"
+    },
+    "allow_live_connection": {
+      "const": false,
+      "default": false,
+      "title": "Allow Live Connection",
+      "type": "boolean"
+    },
+    "kind": {
+      "const": "map",
+      "default": "map",
+      "title": "Kind",
+      "type": "string"
+    },
+    "data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MapGrid"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "property_id",
+    "floor_id",
+    "map_id",
+    "map_revision"
+  ],
+  "title": "ReadOnlyMap",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/mapping-map.schema.json"
+}

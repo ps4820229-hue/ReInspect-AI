@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "robot_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "const": "base_link",
+      "default": "base_link",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "verified": {
+      "const": true,
+      "title": "Verified",
+      "type": "boolean"
+    },
+    "vertices": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "maxItems": 64,
+      "minItems": 3,
+      "title": "Vertices",
+      "type": "array"
+    }
+  },
+  "required": [
+    "robot_id",
+    "verified",
+    "vertices"
+  ],
+  "title": "MappingFootprint",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/mapping-footprint.schema.json"
+}

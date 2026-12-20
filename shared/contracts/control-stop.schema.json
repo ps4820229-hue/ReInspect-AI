@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "reason": {
+      "default": "browser_stop",
+      "enum": [
+        "browser_stop",
+        "key_release",
+        "hold_released",
+        "focus_loss",
+        "visibility_loss",
+        "connection_loss",
+        "exit_manual",
+        "pointer_release",
+        "component_unmount"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "release": {
+      "default": false,
+      "title": "Release",
+      "type": "boolean"
+    }
+  },
+  "title": "ControlStop",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/control-stop.schema.json"
+}

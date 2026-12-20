@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "hold_generation": {
+      "minimum": 0,
+      "title": "Hold Generation",
+      "type": "integer"
+    },
+    "sent_at_ms": {
+      "minimum": 0,
+      "title": "Sent At Ms",
+      "type": "number"
+    },
+    "hold_enabled": {
+      "title": "Hold Enabled",
+      "type": "boolean"
+    },
+    "linear_mps": {
+      "maximum": 0.2,
+      "minimum": -0.2,
+      "title": "Linear Mps",
+      "type": "number"
+    },
+    "angular_rps": {
+      "maximum": 0.5,
+      "minimum": -0.5,
+      "title": "Angular Rps",
+      "type": "number"
+    }
+  },
+  "required": [
+    "sequence",
+    "hold_generation",
+    "sent_at_ms",
+    "hold_enabled",
+    "linear_mps",
+    "angular_rps"
+  ],
+  "title": "ControlCommand",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/control-command.schema.json"
+}

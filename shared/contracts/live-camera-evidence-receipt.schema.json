@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "evidence_request_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Evidence Request Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "captured",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "captured_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Captured At"
+    },
+    "frame_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frame Id"
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sha256"
+    },
+    "failure_reason": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Reason"
+    }
+  },
+  "required": [
+    "evidence_request_id",
+    "status"
+  ],
+  "title": "CameraEvidenceReceipt",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/live-camera-evidence-receipt.schema.json"
+}

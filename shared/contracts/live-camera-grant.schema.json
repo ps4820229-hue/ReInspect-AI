@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "evidence_allowed": {
+      "default": false,
+      "title": "Evidence Allowed",
+      "type": "boolean"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "enabled",
+    "expires_at"
+  ],
+  "title": "CameraGrant",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/live-camera-grant.schema.json"
+}

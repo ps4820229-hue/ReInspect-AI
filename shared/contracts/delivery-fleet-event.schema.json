@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "maxLength": 100,
+      "minLength": 8,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "delivery_id": {
+      "title": "Delivery Id",
+      "type": "string"
+    },
+    "mission_id": {
+      "title": "Mission Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "TRAVELLING_TO_PICKUP",
+        "AWAITING_LOADING",
+        "IN_TRANSIT",
+        "ARRIVED",
+        "AWAITING_RECEIPT",
+        "FAILED",
+        "ON_HOLD",
+        "RETURN_REQUIRED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "delivery_id",
+    "mission_id",
+    "robot_id",
+    "timestamp",
+    "status"
+  ],
+  "title": "FleetEvent",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/delivery-fleet-event.schema.json"
+}

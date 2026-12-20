@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "PoseData": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "maximum": 3.141592653589793,
+          "minimum": -3.141592653589793,
+          "title": "Yaw",
+          "type": "number"
+        },
+        "localization": {
+          "enum": [
+            "localized",
+            "unlocalized",
+            "lost",
+            "unknown"
+          ],
+          "title": "Localization",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "yaw",
+        "localization"
+      ],
+      "title": "PoseData",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "property_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Property Id",
+      "type": "string"
+    },
+    "floor_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Floor Id",
+      "type": "string"
+    },
+    "map_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Map Id",
+      "type": "string"
+    },
+    "map_revision": {
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Map Revision",
+      "type": "string"
+    },
+    "frame_id": {
+      "const": "map",
+      "default": "map",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "source": {
+      "default": "unknown",
+      "enum": [
+        "physical",
+        "recorded",
+        "unknown"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "captured_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Captured At"
+    },
+    "received_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Received At"
+    },
+    "freshness": {
+      "default": "unknown",
+      "enum": [
+        "fresh",
+        "stale",
+        "unknown"
+      ],
+      "title": "Freshness",
+      "type": "string"
+    },
+    "age_seconds": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Age Seconds"
+    },
+    "connected": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Connected"
+    },
+    "physical_dispatch_enabled": {
+      "const": false,
+      "default": false,
+      "title": "Physical Dispatch Enabled",
+      "type": "boolean"
+    },
+    "allow_live_connection": {
+      "const": false,
+      "default": false,
+      "title": "Allow Live Connection",
+      "type": "boolean"
+    },
+    "kind": {
+      "const": "pose",
+      "default": "pose",
+      "title": "Kind",
+      "type": "string"
+    },
+    "data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PoseData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "property_id",
+    "floor_id",
+    "map_id",
+    "map_revision"
+  ],
+  "title": "ReadOnlyPose",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/mapping-pose.schema.json"
+}

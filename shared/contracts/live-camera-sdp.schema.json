@@ -1,0 +1,18 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sdp": {
+      "maxLength": 65536,
+      "minLength": 20,
+      "title": "Sdp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sdp"
+  ],
+  "title": "CameraSDP",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/live-camera-sdp.schema.json"
+}

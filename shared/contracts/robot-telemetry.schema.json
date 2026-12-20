@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "title": "Yaw",
+          "type": "number"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "yaw"
+      ],
+      "title": "Pose",
+      "type": "object"
+    },
+    "Source": {
+      "enum": [
+        "simulated",
+        "recorded",
+        "physical"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Timestamp"
+    },
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "map_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Map Id"
+    },
+    "map_revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Map Revision"
+    },
+    "pose": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Pose"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "battery_percent": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Battery Percent"
+    },
+    "charging": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Charging"
+    },
+    "connection": {
+      "enum": [
+        "online",
+        "offline",
+        "stale"
+      ],
+      "title": "Connection",
+      "type": "string"
+    },
+    "operational_status": {
+      "title": "Operational Status",
+      "type": "string"
+    },
+    "current_mission_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Current Mission Id"
+    },
+    "capabilities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "data_source": {
+      "$ref": "#/$defs/Source"
+    },
+    "simulation": {
+      "title": "Simulation",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "robot_id",
+    "timestamp",
+    "property_id",
+    "map_id",
+    "map_revision",
+    "pose",
+    "battery_percent",
+    "charging",
+    "connection",
+    "operational_status",
+    "current_mission_id",
+    "capabilities",
+    "data_source",
+    "simulation"
+  ],
+  "title": "RobotTelemetry",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/robot-telemetry.schema.json"
+}

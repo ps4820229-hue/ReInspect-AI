@@ -1,0 +1,99 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "owner_id": {
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "active": {
+      "title": "Active",
+      "type": "boolean"
+    },
+    "last_sequence": {
+      "minimum": 0,
+      "title": "Last Sequence",
+      "type": "integer"
+    },
+    "hold_generation": {
+      "minimum": 0,
+      "title": "Hold Generation",
+      "type": "integer"
+    },
+    "expires_in_seconds": {
+      "minimum": 0,
+      "title": "Expires In Seconds",
+      "type": "number"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "linear_mps": {
+      "title": "Linear Mps",
+      "type": "number"
+    },
+    "angular_rps": {
+      "title": "Angular Rps",
+      "type": "number"
+    },
+    "stop_reason": {
+      "title": "Stop Reason",
+      "type": "string"
+    },
+    "adapter": {
+      "const": "isolated_memory_only",
+      "title": "Adapter",
+      "type": "string"
+    },
+    "physical_command_output_enabled": {
+      "const": false,
+      "title": "Physical Command Output Enabled",
+      "type": "boolean"
+    },
+    "physical_emergency_stop": {
+      "const": "unknown",
+      "title": "Physical Emergency Stop",
+      "type": "string"
+    },
+    "server_watchdog_ms": {
+      "const": 650,
+      "title": "Server Watchdog Ms",
+      "type": "integer"
+    },
+    "controller_watchdog_ms": {
+      "const": 250,
+      "title": "Controller Watchdog Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "robot_id",
+    "owner_id",
+    "active",
+    "last_sequence",
+    "hold_generation",
+    "expires_in_seconds",
+    "reason",
+    "linear_mps",
+    "angular_rps",
+    "stop_reason",
+    "adapter",
+    "physical_command_output_enabled",
+    "physical_emergency_stop",
+    "server_watchdog_ms",
+    "controller_watchdog_ms"
+  ],
+  "title": "IsolatedControlState",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/control-state.schema.json"
+}

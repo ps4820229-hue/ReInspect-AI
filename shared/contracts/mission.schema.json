@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "Source": {
+      "enum": [
+        "simulated",
+        "recorded",
+        "physical"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "map_id": {
+      "title": "Map Id",
+      "type": "string"
+    },
+    "map_revision": {
+      "title": "Map Revision",
+      "type": "string"
+    },
+    "checkpoint_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Checkpoint Ids",
+      "type": "array"
+    },
+    "type": {
+      "enum": [
+        "inspection",
+        "reinspection",
+        "cleaning",
+        "recovery_cleaning",
+        "material_delivery"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PENDING_APPROVAL",
+        "QUEUED",
+        "RUNNING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "ticket_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ticket Id"
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved By"
+    },
+    "data_source": {
+      "$ref": "#/$defs/Source"
+    },
+    "simulation": {
+      "title": "Simulation",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "property_id",
+    "robot_id",
+    "map_id",
+    "map_revision",
+    "checkpoint_ids",
+    "type",
+    "status",
+    "priority",
+    "data_source",
+    "simulation"
+  ],
+  "title": "MissionContract",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/mission.schema.json"
+}

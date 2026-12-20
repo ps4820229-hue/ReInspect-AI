@@ -1,0 +1,385 @@
+{
+  "$defs": {
+    "DetectionBox": {
+      "additionalProperties": false,
+      "description": "Normalised coordinates in the original, unrotated captured image.",
+      "properties": {
+        "label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Height",
+          "type": "number"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "label",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "DetectionBox",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "title": "Yaw",
+          "type": "number"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "yaw"
+      ],
+      "title": "Pose",
+      "type": "object"
+    },
+    "Source": {
+      "enum": [
+        "simulated",
+        "recorded",
+        "physical"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "observation_mode": {
+      "default": "active",
+      "enum": [
+        "active",
+        "passive"
+      ],
+      "title": "Observation Mode",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 100,
+      "minLength": 3,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "mission_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mission Id"
+    },
+    "inspection_session_id": {
+      "title": "Inspection Session Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "map_id": {
+      "title": "Map Id",
+      "type": "string"
+    },
+    "map_revision": {
+      "title": "Map Revision",
+      "type": "string"
+    },
+    "checkpoint_id": {
+      "title": "Checkpoint Id",
+      "type": "string"
+    },
+    "detection_category": {
+      "enum": [
+        "corridor_obstruction",
+        "garbage",
+        "plastic_bottle",
+        "cardboard_box",
+        "suspected_wall_crack",
+        "suspected_water_accumulation",
+        "suspected_moisture_damage",
+        "floor_damage"
+      ],
+      "title": "Detection Category",
+      "type": "string"
+    },
+    "object_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Object Class"
+    },
+    "present": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Present"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "evidence_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Reference"
+    },
+    "robot_pose": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Pose"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "object_coordinates": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "distance_m": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Distance M"
+    },
+    "camera_orientation": {
+      "enum": [
+        "FORWARD",
+        "FLOOR",
+        "LEFT_WALL",
+        "RIGHT_WALL",
+        "UPPER_WALL"
+      ],
+      "title": "Camera Orientation",
+      "type": "string"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version"
+    },
+    "bounding_boxes": {
+      "items": {
+        "$ref": "#/$defs/DetectionBox"
+      },
+      "maxItems": 100,
+      "title": "Bounding Boxes",
+      "type": "array"
+    },
+    "calibration_status": {
+      "default": "unknown",
+      "enum": [
+        "verified",
+        "unverified",
+        "unknown"
+      ],
+      "title": "Calibration Status",
+      "type": "string"
+    },
+    "calibration_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Id"
+    },
+    "visibility_quality": {
+      "default": "unknown",
+      "enum": [
+        "good",
+        "poor",
+        "unknown"
+      ],
+      "title": "Visibility Quality",
+      "type": "string"
+    },
+    "viewpoint_match": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Viewpoint Match"
+    },
+    "data_source": {
+      "$ref": "#/$defs/Source"
+    },
+    "simulation": {
+      "title": "Simulation",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "event_id",
+    "robot_id",
+    "inspection_session_id",
+    "timestamp",
+    "property_id",
+    "map_id",
+    "map_revision",
+    "checkpoint_id",
+    "detection_category",
+    "camera_orientation",
+    "data_source",
+    "simulation"
+  ],
+  "title": "InspectionEvent",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/inspection-event.schema.json"
+}

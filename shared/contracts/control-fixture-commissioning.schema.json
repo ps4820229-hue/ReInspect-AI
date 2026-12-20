@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "evidence_reference": {
+      "maxLength": 200,
+      "minLength": 8,
+      "title": "Evidence Reference",
+      "type": "string"
+    },
+    "controller_watchdog_verified": {
+      "const": true,
+      "title": "Controller Watchdog Verified",
+      "type": "boolean"
+    },
+    "communication_loss_stop_verified": {
+      "const": true,
+      "title": "Communication Loss Stop Verified",
+      "type": "boolean"
+    },
+    "fixture_only": {
+      "const": true,
+      "title": "Fixture Only",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "evidence_reference",
+    "controller_watchdog_verified",
+    "communication_loss_stop_verified",
+    "fixture_only"
+  ],
+  "title": "IsolatedCommissioning",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/control-fixture-commissioning.schema.json"
+}

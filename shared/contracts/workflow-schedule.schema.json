@@ -1,0 +1,322 @@
+{
+  "$defs": {
+    "ApprovedItem": {
+      "additionalProperties": false,
+      "properties": {
+        "catalogue_id": {
+          "title": "Catalogue Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "title": "Quantity",
+          "type": "number"
+        },
+        "unit": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalogue_id",
+        "name",
+        "category",
+        "quantity",
+        "unit"
+      ],
+      "title": "ApprovedItem",
+      "type": "object"
+    },
+    "Recurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "once",
+          "enum": [
+            "once",
+            "repeat",
+            "daily",
+            "weekly",
+            "weekdays",
+            "interval"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "start_at": {
+          "format": "date-time",
+          "title": "Start At",
+          "type": "string"
+        },
+        "end_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End At"
+        },
+        "count": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "interval_minutes": {
+          "default": 60,
+          "maximum": 525600,
+          "minimum": 5,
+          "title": "Interval Minutes",
+          "type": "integer"
+        },
+        "weekdays": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "title": "Weekdays",
+          "type": "array"
+        },
+        "working_start": {
+          "default": "00:00",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Working Start",
+          "type": "string"
+        },
+        "working_end": {
+          "default": "23:59",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Working End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_at"
+      ],
+      "title": "Recurrence",
+      "type": "object"
+    },
+    "TransportationDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "pickup_checkpoint_id": {
+          "title": "Pickup Checkpoint Id",
+          "type": "string"
+        },
+        "destination_checkpoint_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Destination Checkpoint Ids",
+          "type": "array"
+        },
+        "return_checkpoint_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Return Checkpoint Id"
+        },
+        "return_trip": {
+          "default": false,
+          "title": "Return Trip",
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ApprovedItem"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "robot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Robot Id"
+        },
+        "loader_id": {
+          "title": "Loader Id",
+          "type": "string"
+        },
+        "recipient_id": {
+          "title": "Recipient Id",
+          "type": "string"
+        },
+        "purpose": {
+          "default": "Requested material transportation",
+          "maxLength": 2000,
+          "minLength": 3,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "waiting_timeout_minutes": {
+          "default": 60,
+          "maximum": 1440,
+          "minimum": 5,
+          "title": "Waiting Timeout Minutes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pickup_checkpoint_id",
+        "destination_checkpoint_ids",
+        "items",
+        "loader_id",
+        "recipient_id"
+      ],
+      "title": "TransportationDetails",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 160,
+      "minLength": 2,
+      "title": "Name",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "inspection",
+        "cleaning",
+        "material_delivery"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "robot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Robot Id"
+    },
+    "floor_id": {
+      "title": "Floor Id",
+      "type": "string"
+    },
+    "checkpoint_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Checkpoint Ids",
+      "type": "array"
+    },
+    "priority": {
+      "default": "normal",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "recurrence": {
+      "$ref": "#/$defs/Recurrence"
+    },
+    "waiting_timeout_minutes": {
+      "default": 60,
+      "maximum": 1440,
+      "minimum": 5,
+      "title": "Waiting Timeout Minutes",
+      "type": "integer"
+    },
+    "failure_action": {
+      "const": "pause_schedule",
+      "default": "pause_schedule",
+      "title": "Failure Action",
+      "type": "string"
+    },
+    "completion_action": {
+      "default": "wait_for_next",
+      "enum": [
+        "wait_for_next",
+        "pause_schedule"
+      ],
+      "title": "Completion Action",
+      "type": "string"
+    },
+    "material": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransportationDetails"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "idempotency_key": {
+      "maxLength": 80,
+      "minLength": 8,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "property_id",
+    "name",
+    "kind",
+    "floor_id",
+    "checkpoint_ids",
+    "recurrence",
+    "idempotency_key"
+  ],
+  "title": "ScheduleInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/workflow-schedule.schema.json"
+}

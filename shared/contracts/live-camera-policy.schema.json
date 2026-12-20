@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "default": false,
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "evidence_enabled": {
+      "default": false,
+      "title": "Evidence Enabled",
+      "type": "boolean"
+    },
+    "overlay_enabled": {
+      "default": false,
+      "title": "Overlay Enabled",
+      "type": "boolean"
+    },
+    "privacy_revision": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Privacy Revision",
+      "type": "string"
+    },
+    "publisher_user_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Publisher User Id",
+      "type": "string"
+    },
+    "device_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Device Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "privacy_revision",
+    "publisher_user_id",
+    "device_id",
+    "revision"
+  ],
+  "title": "CameraPolicy",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/live-camera-policy.schema.json"
+}

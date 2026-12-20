@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "endpoint": "/api/v1/ws",
+  "authentication": {
+    "method": "first_message",
+    "message": {
+      "token": "opaque session token returned by POST /api/v1/auth/login"
+    },
+    "timeout_seconds": 5,
+    "roles": [
+      "manager",
+      "resident",
+      "worker"
+    ],
+    "origin": "Same origin; an unexpected Origin header is rejected.",
+    "notes": "Tokens are never placed in the URL. Residents receive only their own request invalidations; workers receive only their assigned task and inbox invalidations."
+  },
+  "delivery": "Best effort invalidation. REST snapshot on connect/reconnect is authoritative.",
+  "events": {
+    "ready": {
+      "type": "ready",
+      "role": "manager|resident|worker"
+    },
+    "changed": {
+      "type": "changed",
+      "resource": "property|requests|worker",
+      "at": "RFC3339"
+    },
+    "telemetry": {
+      "type": "telemetry",
+      "data": "RobotTelemetry[] (manager only)"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "controller.readiness",
+        "controller.connection_lost",
+        "controller.watchdog_stop",
+        "physical_estop.changed",
+        "operational_mode.changed",
+        "commissioning.changed"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "robot_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "device_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Device Id",
+      "type": "string"
+    },
+    "property_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Property Id",
+      "type": "string"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "source": {
+      "enum": [
+        "physical",
+        "recorded"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "controller_connected": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Controller Connected"
+    },
+    "controller_watchdog_healthy": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Controller Watchdog Healthy"
+    },
+    "communication_watchdog_healthy": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Communication Watchdog Healthy"
+    },
+    "physical_emergency_stop": {
+      "default": "unknown",
+      "enum": [
+        "engaged",
+        "released",
+        "unknown"
+      ],
+      "title": "Physical Emergency Stop",
+      "type": "string"
+    },
+    "commissioning_status": {
+      "default": "unknown",
+      "enum": [
+        "unknown",
+        "blocked",
+        "verified"
+      ],
+      "title": "Commissioning Status",
+      "type": "string"
+    },
+    "commissioning_evidence_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Commissioning Evidence Id"
+    },
+    "operational_mode": {
+      "default": "unknown",
+      "enum": [
+        "manual",
+        "autonomous",
+        "idle",
+        "unknown"
+      ],
+      "title": "Operational Mode",
+      "type": "string"
+    },
+    "linear_mps": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Linear Mps"
+    },
+    "angular_rps": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Angular Rps"
+    },
+    "physical_command_output_enabled": {
+      "const": false,
+      "default": false,
+      "title": "Physical Command Output Enabled",
+      "type": "boolean"
+    },
+    "allow_live_connection": {
+      "const": false,
+      "default": false,
+      "title": "Allow Live Connection",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "robot_id",
+    "device_id",
+    "property_id",
+    "captured_at",
+    "sequence",
+    "source"
+  ],
+  "title": "HardwareControlStatus",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/hardware-control-status.schema.json"
+}

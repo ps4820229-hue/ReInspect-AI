@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "Outcome": {
+      "enum": [
+        "RESOLVED",
+        "STILL_PRESENT",
+        "UNCERTAIN",
+        "VIEWPOINT_MISMATCH",
+        "CAMERA_UNAVAILABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "original_evidence_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Original Evidence Id"
+    },
+    "current_evidence_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Current Evidence Id"
+    },
+    "outcome": {
+      "$ref": "#/$defs/Outcome"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "observation_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observation Id"
+    },
+    "manager_decision": {
+      "enum": [
+        "pending",
+        "confirmed",
+        "disputed"
+      ],
+      "title": "Manager Decision",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "simulation": {
+      "title": "Simulation",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "ticket_id",
+    "original_evidence_id",
+    "current_evidence_id",
+    "outcome",
+    "reasons",
+    "observation_id",
+    "manager_decision",
+    "created_at",
+    "simulation"
+  ],
+  "title": "VerificationContract",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/verification.schema.json"
+}

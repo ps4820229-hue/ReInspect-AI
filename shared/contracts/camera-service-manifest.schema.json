@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "description": "Declared by Codex 1; this schema does not certify or connect a model.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Service Id",
+      "type": "string"
+    },
+    "model_version": {
+      "maxLength": 150,
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "emitted_at": {
+      "format": "date-time",
+      "title": "Emitted At",
+      "type": "string"
+    },
+    "supported_classes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Supported Classes",
+      "type": "array"
+    },
+    "supported_orientations": {
+      "items": {
+        "enum": [
+          "FORWARD",
+          "FLOOR",
+          "LEFT_WALL",
+          "RIGHT_WALL",
+          "UPPER_WALL"
+        ],
+        "type": "string"
+      },
+      "title": "Supported Orientations",
+      "type": "array"
+    },
+    "provides_bounding_boxes": {
+      "title": "Provides Bounding Boxes",
+      "type": "boolean"
+    },
+    "provides_depth": {
+      "title": "Provides Depth",
+      "type": "boolean"
+    },
+    "calibration_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Id"
+    }
+  },
+  "required": [
+    "service_id",
+    "model_version",
+    "emitted_at",
+    "supported_classes",
+    "supported_orientations",
+    "provides_bounding_boxes",
+    "provides_depth"
+  ],
+  "title": "CameraServiceManifest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v1/camera-service-manifest.schema.json"
+}
