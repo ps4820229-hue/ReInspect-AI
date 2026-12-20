@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "capabilities": {
+      "items": {
+        "enum": [
+          "device_telemetry",
+          "lidar_scan",
+          "localization_report",
+          "passive_ai",
+          "passive_evidence"
+        ],
+        "type": "string"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "active": {
+      "title": "Active",
+      "type": "boolean"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 2000,
+      "minLength": 12,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "revision",
+    "capabilities",
+    "active",
+    "expires_at",
+    "reason"
+  ],
+  "title": "BindingUpdateV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/integration-binding-update.schema.json"
+}

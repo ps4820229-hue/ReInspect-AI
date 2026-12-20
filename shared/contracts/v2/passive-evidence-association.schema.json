@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "PassiveBinaryMaskV2": {
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "const": "binary-rle-row-major-start-zero",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "width": {
+          "maximum": 1920,
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 1080,
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "counts": {
+          "items": {
+            "maximum": 2073600,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 32768,
+          "minItems": 1,
+          "title": "Counts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "encoding",
+        "width",
+        "height",
+        "counts"
+      ],
+      "title": "PassiveBinaryMaskV2",
+      "type": "object"
+    },
+    "PassiveModelIdentityV2": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "version",
+        "sha256"
+      ],
+      "title": "PassiveModelIdentityV2",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "property_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+      "title": "Property Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "device_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "inspection_session_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+      "title": "Inspection Session Id",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "captured_at": {
+      "title": "Captured At",
+      "type": "string"
+    },
+    "model": {
+      "$ref": "#/$defs/PassiveModelIdentityV2"
+    },
+    "frame_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Frame Sha256",
+      "type": "string"
+    },
+    "mask": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PassiveBinaryMaskV2"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "property_id",
+    "robot_id",
+    "device_id",
+    "inspection_session_id",
+    "event_id",
+    "frame_id",
+    "captured_at",
+    "model",
+    "frame_sha256"
+  ],
+  "title": "PassiveEvidenceAssociationV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/passive-evidence-association.schema.json"
+}

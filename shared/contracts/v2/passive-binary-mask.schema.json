@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "encoding": {
+      "const": "binary-rle-row-major-start-zero",
+      "title": "Encoding",
+      "type": "string"
+    },
+    "width": {
+      "maximum": 1920,
+      "minimum": 1,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "maximum": 1080,
+      "minimum": 1,
+      "title": "Height",
+      "type": "integer"
+    },
+    "counts": {
+      "items": {
+        "maximum": 2073600,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 32768,
+      "minItems": 1,
+      "title": "Counts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "encoding",
+    "width",
+    "height",
+    "counts"
+  ],
+  "title": "PassiveBinaryMaskV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/passive-binary-mask.schema.json"
+}

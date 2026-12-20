@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "property_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Property Id",
+      "type": "string"
+    },
+    "identifier": {
+      "maxLength": 100,
+      "minLength": 2,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Identifier",
+      "type": "string"
+    },
+    "device_id": {
+      "maxLength": 100,
+      "minLength": 2,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "integration_user_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Integration User Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 160,
+      "minLength": 2,
+      "title": "Name",
+      "type": "string"
+    },
+    "compute": {
+      "maxLength": 160,
+      "minLength": 2,
+      "title": "Compute",
+      "type": "string"
+    },
+    "camera": {
+      "maxLength": 160,
+      "minLength": 2,
+      "title": "Camera",
+      "type": "string"
+    },
+    "reported_ipv4": {
+      "anyOf": [
+        {
+          "format": "ipv4",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reported Ipv4"
+    },
+    "reason": {
+      "maxLength": 2000,
+      "minLength": 12,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "property_id",
+    "identifier",
+    "device_id",
+    "integration_user_id",
+    "name",
+    "compute",
+    "camera",
+    "reason"
+  ],
+  "title": "HardwareRegistrationV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/hardware-registration.schema.json"
+}

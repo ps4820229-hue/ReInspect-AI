@@ -1,0 +1,298 @@
+{
+  "$defs": {
+    "CameraDetection": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "confidence",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "CameraDetection",
+      "type": "object"
+    },
+    "CameraMetadataEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "frame_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "rtp_timestamp": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Rtp Timestamp",
+          "type": "integer"
+        },
+        "width": {
+          "maximum": 640,
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 480,
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "fps": {
+          "anyOf": [
+            {
+              "maximum": 15,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fps"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms"
+        },
+        "clock_synchronized": {
+          "const": true,
+          "title": "Clock Synchronized",
+          "type": "boolean"
+        },
+        "detections": {
+          "items": {
+            "$ref": "#/$defs/CameraDetection"
+          },
+          "maxItems": 100,
+          "title": "Detections",
+          "type": "array"
+        },
+        "publisher_sequence": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Publisher Sequence",
+          "type": "integer"
+        },
+        "publisher_instance_id": {
+          "title": "Publisher Instance Id",
+          "type": "string"
+        },
+        "cursor": {
+          "minimum": 1,
+          "title": "Cursor",
+          "type": "integer"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "captured_at",
+        "rtp_timestamp",
+        "width",
+        "height",
+        "clock_synchronized",
+        "publisher_sequence",
+        "publisher_instance_id",
+        "cursor",
+        "received_at"
+      ],
+      "title": "CameraMetadataEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "closed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/CameraMetadataEntry"
+      },
+      "maxItems": 90,
+      "title": "Frames",
+      "type": "array"
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Session Id"
+    },
+    "publisher_instance_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Publisher Instance Id"
+    },
+    "cursor": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cursor"
+    },
+    "poll_interval_ms": {
+      "anyOf": [
+        {
+          "const": 250,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poll Interval Ms"
+    },
+    "long_poll_max_wait_ms": {
+      "anyOf": [
+        {
+          "const": 750,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Long Poll Max Wait Ms"
+    },
+    "max_age_ms": {
+      "anyOf": [
+        {
+          "const": 3000,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Age Ms"
+    },
+    "retention_frames": {
+      "anyOf": [
+        {
+          "const": 90,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retention Frames"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "status",
+    "frames"
+  ],
+  "title": "CameraFrameHistory",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/camera-frame-history.schema.json"
+}

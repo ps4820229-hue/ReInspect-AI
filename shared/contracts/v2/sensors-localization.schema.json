@@ -1,0 +1,217 @@
+{
+  "$defs": {
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "title": "Yaw",
+          "type": "number"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "yaw"
+      ],
+      "title": "Pose",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A publisher report only; it is not server-verified TF or commissioning.",
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "property_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Property Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "device_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 100,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "boot_id": {
+      "maxLength": 100,
+      "minLength": 8,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Boot Id",
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "timestamp_basis": {
+      "enum": [
+        "synchronized_utc",
+        "device_utc_unverified"
+      ],
+      "title": "Timestamp Basis",
+      "type": "string"
+    },
+    "clock_uncertainty_ms": {
+      "anyOf": [
+        {
+          "maximum": 60000,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clock Uncertainty Ms"
+    },
+    "data_source": {
+      "const": "physical",
+      "default": "physical",
+      "title": "Data Source",
+      "type": "string"
+    },
+    "frame_id": {
+      "const": "map",
+      "default": "map",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "floor_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Floor Id",
+      "type": "string"
+    },
+    "map_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Map Id",
+      "type": "string"
+    },
+    "map_revision": {
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Map Revision",
+      "type": "string"
+    },
+    "localization_state": {
+      "enum": [
+        "localized",
+        "localizing",
+        "lost",
+        "unavailable"
+      ],
+      "title": "Localization State",
+      "type": "string"
+    },
+    "pose": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Pose"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "transform_status": {
+      "default": "unknown",
+      "enum": [
+        "reported_verified",
+        "unverified",
+        "unknown"
+      ],
+      "title": "Transform Status",
+      "type": "string"
+    },
+    "transform_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transform Id"
+    },
+    "calibration_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Id"
+    }
+  },
+  "required": [
+    "property_id",
+    "robot_id",
+    "device_id",
+    "event_id",
+    "boot_id",
+    "sequence",
+    "captured_at",
+    "timestamp_basis",
+    "floor_id",
+    "map_id",
+    "map_revision",
+    "localization_state"
+  ],
+  "title": "LocalizationReport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/sensors-localization.schema.json"
+}

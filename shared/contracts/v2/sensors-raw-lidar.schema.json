@@ -1,0 +1,185 @@
+{
+  "additionalProperties": false,
+  "description": "Polar ranges in the actual sensor frame, never map-aligned points.",
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "property_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Property Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "device_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Device Id",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 100,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "boot_id": {
+      "maxLength": 100,
+      "minLength": 8,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Boot Id",
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "timestamp_basis": {
+      "enum": [
+        "synchronized_utc",
+        "device_utc_unverified"
+      ],
+      "title": "Timestamp Basis",
+      "type": "string"
+    },
+    "clock_uncertainty_ms": {
+      "anyOf": [
+        {
+          "maximum": 60000,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clock Uncertainty Ms"
+    },
+    "data_source": {
+      "const": "physical",
+      "default": "physical",
+      "title": "Data Source",
+      "type": "string"
+    },
+    "coordinate_frame": {
+      "const": "laser",
+      "default": "laser",
+      "title": "Coordinate Frame",
+      "type": "string"
+    },
+    "frame_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_./:-]+$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "angle_min_rad": {
+      "maximum": 6.283185307179586,
+      "minimum": -6.283185307179586,
+      "title": "Angle Min Rad",
+      "type": "number"
+    },
+    "angle_increment_rad": {
+      "exclusiveMinimum": 0,
+      "maximum": 6.283185307179586,
+      "title": "Angle Increment Rad",
+      "type": "number"
+    },
+    "range_min_m": {
+      "maximum": 1000,
+      "minimum": 0,
+      "title": "Range Min M",
+      "type": "number"
+    },
+    "range_max_m": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "title": "Range Max M",
+      "type": "number"
+    },
+    "ranges_m": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "maxItems": 4096,
+      "minItems": 1,
+      "title": "Ranges M",
+      "type": "array"
+    },
+    "scan_rate_hz": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scan Rate Hz"
+    },
+    "scan_duration_ms": {
+      "anyOf": [
+        {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scan Duration Ms"
+    }
+  },
+  "required": [
+    "property_id",
+    "robot_id",
+    "device_id",
+    "event_id",
+    "boot_id",
+    "sequence",
+    "captured_at",
+    "timestamp_basis",
+    "frame_id",
+    "angle_min_rad",
+    "angle_increment_rad",
+    "range_min_m",
+    "range_max_m",
+    "ranges_m"
+  ],
+  "title": "RawLidarScan",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/sensors-raw-lidar.schema.json"
+}

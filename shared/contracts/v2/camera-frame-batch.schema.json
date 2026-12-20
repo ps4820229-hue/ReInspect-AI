@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "CameraCorrelatedFrame": {
+      "additionalProperties": false,
+      "description": "The actual outgoing RTP timestamp, never input PTS or an inferred origin.",
+      "properties": {
+        "frame_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "rtp_timestamp": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Rtp Timestamp",
+          "type": "integer"
+        },
+        "width": {
+          "maximum": 640,
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 480,
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "fps": {
+          "anyOf": [
+            {
+              "maximum": 15,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fps"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms"
+        },
+        "clock_synchronized": {
+          "const": true,
+          "title": "Clock Synchronized",
+          "type": "boolean"
+        },
+        "detections": {
+          "items": {
+            "$ref": "#/$defs/CameraDetection"
+          },
+          "maxItems": 100,
+          "title": "Detections",
+          "type": "array"
+        },
+        "publisher_sequence": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Publisher Sequence",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frame_id",
+        "captured_at",
+        "rtp_timestamp",
+        "width",
+        "height",
+        "clock_synchronized",
+        "publisher_sequence"
+      ],
+      "title": "CameraCorrelatedFrame",
+      "type": "object"
+    },
+    "CameraDetection": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "confidence",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "CameraDetection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "publisher_instance_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Publisher Instance Id",
+      "type": "string"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/CameraCorrelatedFrame"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Frames",
+      "type": "array"
+    }
+  },
+  "required": [
+    "publisher_instance_id",
+    "frames"
+  ],
+  "title": "CameraFrameBatch",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/camera-frame-batch.schema.json"
+}

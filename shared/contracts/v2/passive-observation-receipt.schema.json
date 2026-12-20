@@ -1,0 +1,455 @@
+{
+  "$defs": {
+    "PassiveDetectionV2": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "bbox_xywh_normalized": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox Xywh Normalized"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "PassiveDetectionV2",
+      "type": "object"
+    },
+    "PassiveModelIdentityV2": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "version",
+        "sha256"
+      ],
+      "title": "PassiveModelIdentityV2",
+      "type": "object"
+    },
+    "PassiveObservationEventV2": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "2.0",
+          "default": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "data_source": {
+          "const": "physical",
+          "title": "Data Source",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "property_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Property Id",
+          "type": "string"
+        },
+        "robot_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Robot Id",
+          "type": "string"
+        },
+        "device_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Device Id",
+          "type": "string"
+        },
+        "inspection_session_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Inspection Session Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "captured_at": {
+          "title": "Captured At",
+          "type": "string"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "synchronized_utc",
+            "device_utc_unverified"
+          ],
+          "title": "Timestamp Basis",
+          "type": "string"
+        },
+        "clock_uncertainty_ms": {
+          "anyOf": [
+            {
+              "maximum": 60000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Uncertainty Ms"
+        },
+        "model": {
+          "$ref": "#/$defs/PassiveModelIdentityV2"
+        },
+        "category": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "detections": {
+          "items": {
+            "$ref": "#/$defs/PassiveDetectionV2"
+          },
+          "maxItems": 64,
+          "title": "Detections",
+          "type": "array"
+        },
+        "frame_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Sha256"
+        },
+        "map_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Id"
+        },
+        "map_revision": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Revision"
+        },
+        "checkpoint_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint Id"
+        },
+        "camera_orientation": {
+          "default": "UNKNOWN",
+          "enum": [
+            "UNKNOWN",
+            "FORWARD",
+            "REAR",
+            "LEFT",
+            "RIGHT",
+            "UP",
+            "DOWN"
+          ],
+          "title": "Camera Orientation",
+          "type": "string"
+        },
+        "localization_verified": {
+          "const": false,
+          "default": false,
+          "title": "Localization Verified",
+          "type": "boolean"
+        },
+        "privacy_enforced": {
+          "const": true,
+          "title": "Privacy Enforced",
+          "type": "boolean"
+        },
+        "privacy_configuration_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Privacy Configuration Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data_source",
+        "event_id",
+        "property_id",
+        "robot_id",
+        "device_id",
+        "inspection_session_id",
+        "frame_id",
+        "captured_at",
+        "timestamp_basis",
+        "model",
+        "category",
+        "privacy_enforced",
+        "privacy_configuration_digest"
+      ],
+      "title": "PassiveObservationEventV2",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "inspection_session_id": {
+      "title": "Inspection Session Id",
+      "type": "string"
+    },
+    "received_at": {
+      "title": "Received At",
+      "type": "string"
+    },
+    "captured_at": {
+      "title": "Captured At",
+      "type": "string"
+    },
+    "payload": {
+      "$ref": "#/$defs/PassiveObservationEventV2"
+    },
+    "payload_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Payload Hash",
+      "type": "string"
+    },
+    "review": {
+      "enum": [
+        "pending",
+        "reviewed",
+        "dismissed",
+        "needs_review"
+      ],
+      "title": "Review",
+      "type": "string"
+    },
+    "review_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Review Reason"
+    },
+    "reviewed_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reviewed By"
+    },
+    "reviewed_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reviewed At"
+    },
+    "evidence_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Evidence Id"
+    },
+    "freshness": {
+      "enum": [
+        "fresh",
+        "stale",
+        "unverified"
+      ],
+      "title": "Freshness",
+      "type": "string"
+    },
+    "timestamp_verification": {
+      "const": "publisher_reported",
+      "title": "Timestamp Verification",
+      "type": "string"
+    },
+    "automatic_defect_confirmation": {
+      "const": false,
+      "title": "Automatic Defect Confirmation",
+      "type": "boolean"
+    },
+    "physical_execution_enabled": {
+      "const": false,
+      "title": "Physical Execution Enabled",
+      "type": "boolean"
+    },
+    "map_alignment_verified": {
+      "const": false,
+      "title": "Map Alignment Verified",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "property_id",
+    "event_id",
+    "robot_id",
+    "frame_id",
+    "inspection_session_id",
+    "received_at",
+    "captured_at",
+    "payload",
+    "payload_hash",
+    "review",
+    "review_reason",
+    "reviewed_by",
+    "reviewed_at",
+    "evidence_id",
+    "freshness",
+    "timestamp_verification",
+    "automatic_defect_confirmation",
+    "physical_execution_enabled",
+    "map_alignment_verified"
+  ],
+  "title": "PassiveObservationReceiptV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/passive-observation-receipt.schema.json"
+}

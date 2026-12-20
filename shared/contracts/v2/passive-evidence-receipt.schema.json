@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "observation_id": {
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "original_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Original Sha256",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "media_type": {
+      "enum": [
+        "image/jpeg",
+        "image/png"
+      ],
+      "title": "Media Type",
+      "type": "string"
+    },
+    "size": {
+      "title": "Size",
+      "type": "integer"
+    },
+    "width": {
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "title": "Height",
+      "type": "integer"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "retrieval_path": {
+      "title": "Retrieval Path",
+      "type": "string"
+    },
+    "private": {
+      "const": true,
+      "title": "Private",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "observation_id",
+    "original_sha256",
+    "sha256",
+    "media_type",
+    "size",
+    "width",
+    "height",
+    "created_at",
+    "retrieval_path",
+    "private"
+  ],
+  "title": "PassiveEvidenceReceiptV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/passive-evidence-receipt.schema.json"
+}

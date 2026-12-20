@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "binding_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@-]*$",
+      "title": "Binding Id",
+      "type": "string"
+    },
+    "expires_in_seconds": {
+      "default": 3600,
+      "maximum": 28800,
+      "minimum": 60,
+      "title": "Expires In Seconds",
+      "type": "integer"
+    },
+    "reason": {
+      "maxLength": 2000,
+      "minLength": 10,
+      "title": "Reason",
+      "type": "string"
+    },
+    "unlocalized_capture_allowed": {
+      "default": false,
+      "title": "Unlocalized Capture Allowed",
+      "type": "boolean"
+    },
+    "privacy_review_confirmed": {
+      "const": true,
+      "title": "Privacy Review Confirmed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "binding_id",
+    "reason",
+    "privacy_review_confirmed"
+  ],
+  "title": "PassiveSessionAuthorizationV2",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reinspect.local/contracts/v2/passive-session-authorization.schema.json"
+}
