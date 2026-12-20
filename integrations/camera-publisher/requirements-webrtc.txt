@@ -1,0 +1,6 @@
+# Verified together on isolated x86_64 Python 3.10, not a Jetson compatibility
+# claim. aiortc 1.14 changelog requires pyOpenSSL 25.x. Validate ARM/PyAV codec
+# support separately; this adds no camera drivers or AI models.
+aiortc==1.14.0
+av==16.1.0
+pyOpenSSL==25.3.0
