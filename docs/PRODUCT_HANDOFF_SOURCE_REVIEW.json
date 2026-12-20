@@ -1,0 +1,626 @@
+[
+  {
+    "file": "src/App.tsx",
+    "lines": 659,
+    "sha256": "7a7fba59fad81cad42b199f58d6ac2ba8c76af4c12458a94796153032efe1575",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/DesktopApp.tsx",
+    "lines": 12,
+    "sha256": "c46c1185c491e23b2f46db3f7ca1897598d0992b3ceb8342d4159739553869a8",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/ActiveLoops.tsx",
+    "lines": 12,
+    "sha256": "ec917419d9dec7944d227bf41f1d60b099e499dc1faaf68b10a1473f3575399f",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/AdminGate.tsx",
+    "lines": 81,
+    "sha256": "1137467cca2fd16b1e5c8141bd5028c8710d5b4382cf93512841859064d949ea",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/ApproachingAlert.tsx",
+    "lines": 154,
+    "sha256": "37ebc47426dad09860016bb5119c49de9173cc9eb1af000dd83dcd7f508c5f7c",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/AttentionPanel.tsx",
+    "lines": 107,
+    "sha256": "3febfa21a8ab076dc3bdaf20d071a14e75085a1f44e6bdf8d8dcee5489acfe25",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/AutoApproval.tsx",
+    "lines": 49,
+    "sha256": "2dd9ef369fbe97fb2c7315a82d6fa1ae4184f2f84df7df4a0f4ce8de72a19a70",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/ConnectionSettings.tsx",
+    "lines": 134,
+    "sha256": "d13385b3513e50e6a7f9d0cb168874c6b47286cec83dc708fb08c4e25482d943",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/ErrorBoundary.tsx",
+    "lines": 31,
+    "sha256": "9281e998493d5061eb6ef27595ce947510da59f970e59846e651b4bcedb24e0b",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/FleetCard.tsx",
+    "lines": 141,
+    "sha256": "e43e8df6cb7995b98db2bb403e48e289963bc6309b13daacaa1764dfb09eb0a6",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/FloorMap3D.tsx",
+    "lines": 180,
+    "sha256": "bc710b5840ee4184e163d2123c9d68b7b6b5dce6a915f92e440979aca1c33151",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/FloorMapViewport.tsx",
+    "lines": 168,
+    "sha256": "156fb3c1e895c9c7a5d564cff875f3416c9f288944b7228b3bba114e4149d825",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/FloorStatus.tsx",
+    "lines": 36,
+    "sha256": "6bac01031f9d2dfaa24b090acd43bc9413fb3c45693a94074ac93dae35d7deaf",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/InitialPoseForm.tsx",
+    "lines": 7,
+    "sha256": "56cd544c2f35f2821fbf33ba3cc0dbaa49c1303e7fb4f27e0bdb2e8c73e973b5",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/InlineEditableText.tsx",
+    "lines": 34,
+    "sha256": "34ed1769001ca8116cbc222b97860ab7c6cd4c1cf36c2db1357b0cc3fcb1328a",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/LiveFloorOverview.tsx",
+    "lines": 14,
+    "sha256": "51ee45aa4aab17237dc8787a4f7e2eece37b77264140817ee746ec3f7b8a0ae1",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/LogManagement.tsx",
+    "lines": 207,
+    "sha256": "bff8e30352b0e8de52bb2d7ed848ea00add6313b4d1fa7c37d7571f552649508",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/MapCanvas.tsx",
+    "lines": 460,
+    "sha256": "776064186cb6c3f1e06e8cf7ad841cad40b2604c24c7814b4385f0dbc99f6c77",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/MapDraftActions.tsx",
+    "lines": 22,
+    "sha256": "38268c05f31db611a0aa14a5ad568bb503c5c224abc701bdb6b19a641696c081",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/MapLibraryActions.tsx",
+    "lines": 350,
+    "sha256": "8d3a2beff432c6ed438d8db0562b044bcd6d95438dd305ab4f73deab16df8b90",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/MissionActions.tsx",
+    "lines": 141,
+    "sha256": "b628d2a96801b69748176f066d9e5c0a04e7139825fb025afcff24f24cfd11d6",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/MobileAccess.tsx",
+    "lines": 457,
+    "sha256": "c2844cd78f23dbb9495c1e5b45236a43c8c1bfdf1d029ad0d83d95aeafae77a9",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/OperationalAnalytics.tsx",
+    "lines": 178,
+    "sha256": "034ba2c9d7f5f973cefbbfa7312a848a3f455020a92ce39ff123a009ede81c7d",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/OperatorIdentity.tsx",
+    "lines": 156,
+    "sha256": "59d2ee6d89ee179c8184511b026e23750d11e46cc41fb37a4afec1a4ab45c3b4",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/OrbitSelect.tsx",
+    "lines": 107,
+    "sha256": "27ee1e76a0d3e755aa11053086024c04655bf8cd2e2c2df2f8b91d18260e8469",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/OrbitTooltip.tsx",
+    "lines": 116,
+    "sha256": "17409e6c2dba38a8557f477ce39131a4c7eaca1354586bd76c3c9d4c2602b61c",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/PasswordField.tsx",
+    "lines": 6,
+    "sha256": "2a507a0417b2aabae1e8769da0dd7391a3ba594089019f9cf2985e08aaf78d4b",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/RobotControls.tsx",
+    "lines": 52,
+    "sha256": "29a5f7b6b4577d02f6a103022fdf3e898172ab75cee7f4740cc56a7ae25608a4",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/RobotLogo.tsx",
+    "lines": 23,
+    "sha256": "59e5a2b53f31a30edf57dcc1e98ee4a900f8f0cff45071156522d335cdd6f275",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/SectionBoundary.tsx",
+    "lines": 6,
+    "sha256": "c5134e9234b991923ccc4a390171aaff03f34ea977de03fdde6d30ebe73f0719",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/StationForm.tsx",
+    "lines": 203,
+    "sha256": "86c44adb6702a3f7bcc181e09a3277d047251e1ba07aa2ba193b0db380afb5dc",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/StationSelect.tsx",
+    "lines": 7,
+    "sha256": "7ccca5914aa5b322af6c762ffdc7f51ff317c244ab207e717cd84dc0b69be048",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/TeleopPanel.tsx",
+    "lines": 281,
+    "sha256": "c6e88ab62233d119fed17639bd33e4ca1cf4baa230fac454007d6b0846aa9691",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/ThemeToggle.tsx",
+    "lines": 3,
+    "sha256": "968a1ef35867ef5cb7409fc4236c93fa5cbca400608d9cc0e167bd094f947010",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/UI.tsx",
+    "lines": 342,
+    "sha256": "54a0799a3cb52e8fbf073caca27bc5d3c1a08bf97fc2ec67db0a31303a8c0a68",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/WorkflowBulkSelection.tsx",
+    "lines": 74,
+    "sha256": "418e44a5ad3d6e9e6ecb20e1cd883cf49ad74b07352db0c9ae40c9c527563e1f",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/WorkflowHardwareFields.tsx",
+    "lines": 321,
+    "sha256": "3ba22a7641417a5beae0f9a8471dcb1b77db8891eaac3e082870f6b933698cb0",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/WorkflowStudio.tsx",
+    "lines": 1491,
+    "sha256": "80db3b4c89d154c7f404de3d740bc5d011bc8034d6083b1b22677cbdffd08c78",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/WorkspaceEditor.tsx",
+    "lines": 13,
+    "sha256": "abdd3b5400cdd158ca267612050b6b26b81b9718e150389870182820a234bc4c",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/layout/AdminAuthModal.tsx",
+    "lines": 1,
+    "sha256": "f68955268ae7901209b3e680756819e87853121a906ed3f2951a66e575dbbebd",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/layout/Sidebar.tsx",
+    "lines": 1,
+    "sha256": "b12ddec37f5aa175094bf914f688d5eea9d4480234dcca5ac90310259c0a5839",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/layout/Topbar.tsx",
+    "lines": 1,
+    "sha256": "be35e76eca1b3c90f4346897655b981163a2e033013ab46654a8eadf228db3fe",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/components/layoutParts.tsx",
+    "lines": 84,
+    "sha256": "e22943b54c6a508b631e747f462699d7cc8853200c70e2a4036190ce3ceccd0b",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/context/AppContext.tsx",
+    "lines": 89,
+    "sha256": "2a1de2310447a0b66cfc2f4526584b885b73471bae6ca50500a35de8605f2c90",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/context/AuthContext.tsx",
+    "lines": 45,
+    "sha256": "fe16c1fe7f07155568c40398956eebcfaa87183568e34df034bc640183439a7d",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/context/FleetContext.tsx",
+    "lines": 1,
+    "sha256": "b437c8b32e65f79bbc8846e634c4ce325c542aa46ca89737790380d625716929",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/context/OperatorContext.tsx",
+    "lines": 136,
+    "sha256": "f6d09656c9088e9bcb81e57c9d7385c57df80b3880ea8d724f95467c9fdfd0ad",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/hooks/useAisleRoutes.ts",
+    "lines": 24,
+    "sha256": "9230ce74be3ef9622e1a10428d10c990f0ba851b94e561db689c8eef31fd9ae8",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/hooks/useOperationalMetrics.ts",
+    "lines": 54,
+    "sha256": "1f7c0738a7c9b7f16acf6a19384956a2daa85ea313243c586f3c43ab6fedcfd2",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/hooks/useRoutePlayback.ts",
+    "lines": 16,
+    "sha256": "17e84097786ba976206cea0067fa3146d93f34423aad82aa4ce06ea9720d0bef",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/hooks/useRouteProgress.ts",
+    "lines": 13,
+    "sha256": "5394decab4c1146e268a2588d98282f8553640019fb2429f7b618ac166f5b6ec",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/main.tsx",
+    "lines": 18,
+    "sha256": "14c03b43df4efd1cbacc4d7047be2c88643f044b5172187ef48cf10327363a69",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/mobile/MobileApp.tsx",
+    "lines": 824,
+    "sha256": "2acb5a645f1f2c00445efc5874721cd20d689bb08e5504b7210d9254d3d6dc27",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/mobile/Profile.tsx",
+    "lines": 161,
+    "sha256": "b43fa11fe394fc2b815b69fcc06111c62e4edae41fa2b83bc4e343ae39cbf6a5",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/mobile/mobile.css",
+    "lines": 588,
+    "sha256": "1fee98e025b69746f878ba111fc921817005e2b8ec2e3f959488a2c40340e4d9",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/ApprovalQueuePage.tsx",
+    "lines": 156,
+    "sha256": "1f9adac7a8de51e5ce9594a6dfdb30af2a4406f455b760d15d925b081f66de33",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/MapsNavigationPage.tsx",
+    "lines": 744,
+    "sha256": "caf4ee637c09d20922477fbe820871911587a2f2b341343cc5f39f11337b934b",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/OperatorsPage.tsx",
+    "lines": 420,
+    "sha256": "beed3d8a46b23f6bfaa0c6de4eaad1a81e8821fbb6c2ec1e46f93f621c98a4e1",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/OverviewPage.tsx",
+    "lines": 152,
+    "sha256": "7b7bc129f199eed751499527c614b9ac537984b91b798bf550691a207048f687",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/ReportsPage.tsx",
+    "lines": 477,
+    "sha256": "f67d94c483e3e77d4d33bb0c78fe57954b06997fc847b9a6016b85273bbca4b2",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/RobotsPage.tsx",
+    "lines": 415,
+    "sha256": "e2de82a72e2ccfb07bebaabc9ea7e88fcf12139ee41c1f484ec6bc2702c8bc0d",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/SettingsPage.tsx",
+    "lines": 159,
+    "sha256": "ad9dd1500fee9ac99f55ba3607c7a5da3ee587f89daa167e7add4ddaea364534",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/Stations.tsx",
+    "lines": 187,
+    "sha256": "38ae7d144906d2d7d0b6e79d06ae367738dfd4fbf647d32860f335747496ef29",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/admin/WorkflowsPage.tsx",
+    "lines": 496,
+    "sha256": "b8f785a9f9e302921816ce701f8a33d2db0e1f145d15ecd888b448ad9841d6fe",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/user/DispatchPage.tsx",
+    "lines": 430,
+    "sha256": "33ae13d2d5f9287a24b30c34dfde038925d76f8df5b7363d72fc5770ca25e6b4",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/user/FleetStatusPage.tsx",
+    "lines": 38,
+    "sha256": "6e48b519dab631d0dae03c9591f5bbed4649e53db152c0e48c0b1e1bc038be08",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/pages/user/MyRequestsPage.tsx",
+    "lines": 106,
+    "sha256": "983c3b277f7c1f73a44e4b18616a01ab1ede0bae4de3d88e7fe9f8d3b48ecce3",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/api.ts",
+    "lines": 448,
+    "sha256": "d69a2a18ac69754227d1a80b0b8e208e6174746933b98e5131468764b706c3d8",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/approvalPolicy.ts",
+    "lines": 15,
+    "sha256": "010f519000079ae395c66befb994e16d54afe2409c1528bc7e84246b98d761c7",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/botApi.ts",
+    "lines": 649,
+    "sha256": "9c95ba0e32e1d180b1ffe7df594447cee05583260306b680dbd8951dbd7a10bf",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/botSocket.ts",
+    "lines": 145,
+    "sha256": "c6c48a33c7b5280ffc3fd186d35b367b1e0b8eb464c72302b259a02174805878",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/cadGeometry.ts",
+    "lines": 79,
+    "sha256": "068c2e49f65abc91b5fdb93a153da6184afdbaf149cbc1c06dd4978ac542dec0",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/commissioning.ts",
+    "lines": 47,
+    "sha256": "9cb5d3741ef20b7085119ac1a296785751f66dfb6feb9b95ebda3f3bbfad65a6",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/connectionAddress.ts",
+    "lines": 44,
+    "sha256": "cbb150c0278172e9ab95fd9988932c8cecfd8c2727c8413e8b9a6bd1649738c2",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/fleetDefaults.ts",
+    "lines": 8,
+    "sha256": "deb2ba02951d936be60ac76feaf211efcda5516cffa70666dd185a735d677bb6",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/floorCamera.ts",
+    "lines": 24,
+    "sha256": "9d5e88328f094c7a2aa0e5547f74cf095b70dc5eb5bd05aa628510f22cb3e127",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/localWorkspace.ts",
+    "lines": 663,
+    "sha256": "516ae0e77ef2058f4140afcd5dfa578cc88cf952cea92ea9c3b418b0c2e75207",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/mapEditing.ts",
+    "lines": 23,
+    "sha256": "653bbc1482f67574aff49e3588d1cb68b1d05ae64e7b64ecbdd31878faec73d3",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/mapGeometry.ts",
+    "lines": 69,
+    "sha256": "dd2ebfc1cd2a1d238e75d9df94af641ad0c430df03705af50b9594f502cbbc04",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/mapImport.ts",
+    "lines": 198,
+    "sha256": "fed1051cd4c582b5392c668d3f38cc150311af9003ca052629d70258e2161494",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/mapPackage.ts",
+    "lines": 60,
+    "sha256": "a79be48b8fa92bfec3b3314e06c2578dda5e789d20c5e97f6ae2d1d76956daa2",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/mapVisualization.ts",
+    "lines": 144,
+    "sha256": "f42a9f7a47b5afcbf8467e8ec01f6f30d902187bc7031202a0539cb9350373e3",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/missionExecution.ts",
+    "lines": 250,
+    "sha256": "b2b88100f15679cb2bd12ee8584ac3e8896cd80ddb856df7aa2290896cc9c0be",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/mobileAccess.ts",
+    "lines": 60,
+    "sha256": "b741ceac49996f6f99978f0461f431125f191ff8e2b8850ac3140f85eb0ae128",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/operations.ts",
+    "lines": 95,
+    "sha256": "3b6a207d0e2ac79a3fdfc6bd32eddfa58679fed889063e8eec5bf2b0035b7617",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/operators.ts",
+    "lines": 159,
+    "sha256": "94a8712659af688e0d40af19552777f7fc2bd79ab928885421a99fbba47df6f7",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/pageChunk.ts",
+    "lines": 10,
+    "sha256": "f83ea2fca3bf6baa1209ef530593928f387180b5647f3bbb00b1d66b3a6512a1",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/realState.ts",
+    "lines": 3,
+    "sha256": "65ed6b255be8354c681fe4a2d97fbae8cd7de1e457dd53ad61ea857e96e27ca9",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/reporting.ts",
+    "lines": 18,
+    "sha256": "7f027c67dec140f3423e5e5f8ed4d0b861a0340a18d4567556fda5428a253968",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/routeDirections.ts",
+    "lines": 29,
+    "sha256": "a5756c8ee84488a061defff04de8292f51c865218c7e28ede819944ba5b1231b",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/routeProgress.ts",
+    "lines": 68,
+    "sha256": "7dcfaffec9815b08d6c9d16649de12c0c1b0ee9edc3e6d4f3c91f3e697218485",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/singleRobotWorkspace.ts",
+    "lines": 34,
+    "sha256": "a10597c6c776e7c23e827c0dcad65880fa6059556cfda6d8d100c90917462c44",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/teleopInput.ts",
+    "lines": 37,
+    "sha256": "7404d40684433a51088c3609811c725790e49f3659d7cc0920c7d1b64b5f39fb",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/theme.ts",
+    "lines": 11,
+    "sha256": "f606a7a36a986c705fe20f0bd3713307b662c333ab49dc4d6855ff01baeec89d",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/workflowGraph.ts",
+    "lines": 368,
+    "sha256": "150d27a11c5e1b414e9708651f421d1a73d0724cb2ae3570d1d785395e1595d8",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/workflowLoopGeometry.ts",
+    "lines": 44,
+    "sha256": "4b182f1865ad4d7deaaf453e72c777666b73895a6b4078a5f6afdaf46b53029f",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/workflowSelection.ts",
+    "lines": 59,
+    "sha256": "932c54eb15345ed215209ccfe451b38adcde89a28f351f62aee6ce188287d14e",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/workflowSettings.ts",
+    "lines": 156,
+    "sha256": "76511c5b7cfa1a6cda1ab35e43926ab899c27394a69e6920c7d52fb95c1b9238",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/services/workflowViewport.ts",
+    "lines": 22,
+    "sha256": "7802232bdc90ea011d3e1f160d62446fcf8e6631be94b11dc0aef8f9636abfb5",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/styles.css",
+    "lines": 4368,
+    "sha256": "d1a9bfd51a46dbb1af5c67b899259f9d868ecaf22115816688b0b5dcebe8d5f4",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/types.ts",
+    "lines": 206,
+    "sha256": "25c1f893d606a795c0e6eb4ec89de8463a7cb77022cbe091aa4a90b5958675bb",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/utils/pathfinder.ts",
+    "lines": 94,
+    "sha256": "d36690f96650e239d7764425463e2cc43a40655abbf5b0d7627029fa15c6d859",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/utils/pathfinder.worker.ts",
+    "lines": 10,
+    "sha256": "c2e3272b3a7471eded15ed9c63361b0f2b903f141a48c55f9cd430e56f0f7826",
+    "same_as_prior_reference": true
+  },
+  {
+    "file": "src/vite-env.d.ts",
+    "lines": 1,
+    "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "same_as_prior_reference": true
+  }
+]

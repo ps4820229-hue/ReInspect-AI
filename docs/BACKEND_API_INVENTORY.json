@@ -1,0 +1,252 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/properties/{id}/settings",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/properties/{id}/settings",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/sessions",
+    "authorization": "current_user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/sessions/revoke-others",
+    "authorization": "current_user"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/auth/password",
+    "authorization": "current_user"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/manager/system-status",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/health",
+    "authorization": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "authorization": "public"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "authorization": "current_user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "authorization": "current_user"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/auth/preferences",
+    "authorization": "current_user"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/config",
+    "authorization": "current_user"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/manager/snapshot",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/robots",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/missions",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/tickets",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/verifications",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/complaints",
+    "authorization": "resident"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/complaints",
+    "authorization": "current_user"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/complaints/{id}",
+    "authorization": "current_user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/complaints/{id}/review",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/complaints/{id}/feedback",
+    "authorization": "resident"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/complaints/{id}/request-review",
+    "authorization": "resident"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/evidence",
+    "authorization": "current_user"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/evidence/{id}/file",
+    "authorization": "current_user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/missions",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/missions/{id}/approve",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/missions/{id}/cancel",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/tickets/{id}/transition",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/observations",
+    "authorization": "integrator"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/observations/{id}/review",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/notifications",
+    "authorization": "current_user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/notifications/{id}/read",
+    "authorization": "current_user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/technicians",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/technicians/{id}",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cleaning/schedules",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/cleaning/schedules/{id}",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/capabilities/{id}",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/properties/{id}",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/config/{kind}",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/checkpoints/{id}",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/users",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/users/{id}/active",
+    "authorization": "manager"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/demo/scenario",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/demo/reset",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/reports/{format}",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/integrations/replay",
+    "authorization": "manager"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/integrations/replay/restore",
+    "authorization": "manager"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/docs",
+    "authorization": "public"
+  }
+]
