@@ -1,0 +1,8 @@
+{
+  "counting_rule": "Body only; Python str.split whitespace tokens; headings excluded",
+  "counts": {
+    "50-word-description": 50,
+    "100-word-description": 100,
+    "200-word-abstract": 200
+  }
+}
