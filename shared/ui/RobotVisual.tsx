@@ -1,0 +1,5 @@
+import React from 'react';
+/** Property-oriented adaptation of ORBIT's top-view chassis visualization pattern.
+ * Wheels, lidar and orientation are illustrative; they assert no physical spec. */
+export function RobotGlyph({online=true}:{online?:boolean}){const accent=online?'#F95700':'#6B7280';return <g><path d="M-35-28v17m0 22v17m70-56v17m0 22v17" stroke="#111315" strokeWidth="7" strokeLinecap="round"/><rect x="-32" y="-37" width="64" height="74" rx="15" fill="#F3F4F6" stroke="#383E46" strokeWidth="2"/><rect x="-25" y="-29" width="50" height="57" rx="9" fill="#fff" stroke="#D1D5DB"/><circle cy="-13" r="10" fill="#25292E"/><circle cy="-13" r="4" fill={accent}/><path d="M-8 13l8-8 8 8M0 6v16" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round"/><rect x="-11" y="31" width="22" height="3" rx="1.5" fill={accent}/></g>}
+export default function RobotVisual({online=true}:{online?:boolean}){return <svg viewBox="-75 -60 150 120" role="img" aria-label="Illustrative virtual AMR chassis top view" style={{width:180,height:150}}><ellipse cy="44" rx="40" ry="6" fill="#11131512"/><RobotGlyph online={online}/></svg>}

@@ -1,0 +1,1 @@
+export function mappingOverlay(map:any,stream:any,robotId:string,now?:number):{scan:{x:number,y:number}[],pose:null|{x:number,y:number,yaw:number,source:string},footprint:{x:number,y:number}[],grid:any|null,reason:string};
